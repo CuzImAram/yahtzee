@@ -2,9 +2,71 @@ package de.uniks.pmws2425.yahtzee.model;
 
 import org.fulib.builder.ClassModelDecorator;
 import org.fulib.builder.ClassModelManager;
+import org.fulib.builder.reflect.Link;
+
+import java.util.List;
 
 public class GenModel implements ClassModelDecorator {
     @Override
-    public void decorate(ClassModelManager mm) {
+    public void decorate(ClassModelManager mm) {mm.haveNestedClasses(GenModel.class);}
+
+    class Dice {
+        int value;
+        boolean held;
+
+        @Link("dice")
+        Game game;
+    }
+
+    class Game {
+        String name;
+
+        @Link("game")
+        List<Player> players;
+
+        @Link("game")
+        List<Dice> dice;
+    }
+
+    class Player {
+        String name;
+        int score;
+        int roll_counter;
+        int yahtzee_bonus;
+
+        @Link("players")
+        Game game;
+
+        @Link("player")
+        UpperSection upperSection;
+
+        @Link("player")
+        LowerSection lowerSection;
+    }
+
+    class UpperSection {
+        Integer ones;
+        Integer twos;
+        Integer threes;
+        Integer fives;
+        Integer sixes;
+        Integer bonus;
+
+        @Link("upperSection")
+        Player player;
+    }
+
+    class LowerSection {
+        Integer three_of_a_kind;
+        Integer four_of_a_kind;
+        Integer full_house;
+        Integer small_straight;
+        Integer large_straight;
+        Integer yahtzee;
+        Integer chance;
+
+        @Link("lowerSection")
+        Player player;
     }
 }
+
