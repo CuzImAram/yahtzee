@@ -3,13 +3,14 @@
 ## Scenario 1: Standard Turn in Yahtzee
 
 ### Start:
+- The player begins with his first move
 - The player rolls their first set of dice and gets: **3, 3, 5, 6, 2**.
 
 ### Action:
 - They decide to hold the two **3s** and reroll the rest (**5, 6, 2**).
-- The second roll results in: **3, 3, 3, 1, 4** (newly rolled: **3, 1, 4**).
-- They hold the **three 3s** and reroll the remaining two dice (**1, 4**).
-- The final roll gives: **3, 3, 3, 3, 6** (newly rolled: **3, 6**).
+- The second roll results in: **3, 1, 4**.
+- They hold the **one 3** and reroll the remaining two dice (**1, 4**).
+- The final roll gives: **3, 6**.
 
 ### Result:
 - The player now has **Four 3s**.
@@ -39,7 +40,7 @@
 
 ### Start:
 - The player **previously recorded a 0 in the Yahtzee category**.
-- They now roll a **Yahtzee (e.g., 3, 3, 3, 3, 3)**.
+- They now roll a **Yahtzee (3, 3, 3, 3, 3)**.
 - The "3s" box in the **Upper Section is already filled**.
 - The **entire Lower Section is full**.
 - The **only remaining open space is an unused Upper Section box (e.g., 6s)**.
