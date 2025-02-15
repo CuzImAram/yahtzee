@@ -4,6 +4,7 @@ import de.uniks.pmws2425.yahtzee.App;
 import de.uniks.pmws2425.yahtzee.Main;
 import de.uniks.pmws2425.yahtzee.model.Player;
 import de.uniks.pmws2425.yahtzee.service.GameService;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -127,20 +128,28 @@ public class SetupController implements Controller {
 
     private void startGameButton() {
         startButton.setOnAction(event -> {
-            if (validatePlayerNames()) {
-                List<Player> players = new ArrayList<>();
-                players.add(new Player().setName(player1Field.getText().trim()));
-                players.add(new Player().setName(player2Field.getText().trim()));
-                if (numPlayers >= 3) {
-                    players.add(new Player().setName(player3Field.getText().trim()));
-                }
-                if (numPlayers >= 4) {
-                    players.add(new Player().setName(player4Field.getText().trim()));
-                }
-                gameService.init(players);
-                app.show(new IngameController(app, gameService));
-            }
+            startGame();
         });
+    }
+
+    public void handleEnter(ActionEvent actionEvent) {
+        startGame();
+    }
+
+    private void startGame() {
+        if (validatePlayerNames()) {
+            List<Player> players = new ArrayList<>();
+            players.add(new Player().setName(player1Field.getText().trim()));
+            players.add(new Player().setName(player2Field.getText().trim()));
+            if (numPlayers >= 3) {
+                players.add(new Player().setName(player3Field.getText().trim()));
+            }
+            if (numPlayers >= 4) {
+                players.add(new Player().setName(player4Field.getText().trim()));
+            }
+            gameService.init(players);
+            app.show(new IngameController(app, gameService));
+        }
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -202,6 +211,7 @@ public class SetupController implements Controller {
     private void markInvalid(TextField field) {
         field.setStyle("-fx-border-color: red;");
     }
+
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ///                                                                                                              ///

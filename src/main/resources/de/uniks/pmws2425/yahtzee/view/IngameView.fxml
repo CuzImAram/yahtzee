@@ -8,12 +8,11 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
 <HBox xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.uniks.pmws2425.yahtzee.controller.IngameController">
    <children>
       <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity">
          <children>
-            <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" stylesheets="@css/borders.css">
+            <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" stylesheets="@css/Ingame.css">
                <children>
                   <Label text="Upper Section">
                      <VBox.margin>
@@ -230,7 +229,7 @@
                   </HBox>
                </children>
             </VBox>
-            <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" stylesheets="@css/borders.css">
+            <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" stylesheets="@css/Ingame.css">
                <children>
                   <Label text="Lower Section">
                      <VBox.margin>
@@ -478,7 +477,7 @@
          <children>
             <VBox alignment="CENTER" spacing="10.0">
                <children>
-                  <Label prefWidth="150.0" text="Player can throw the dice x time(s) again" textAlignment="CENTER" wrapText="true">
+                  <Label fx:id="rollCountLabel" prefWidth="150.0" text="Player can throw the dice x time(s) again" textAlignment="CENTER" wrapText="true">
                      <padding>
                         <Insets bottom="5.0" />
                      </padding>
@@ -513,8 +512,8 @@
                   <Insets top="100.0" />
                </VBox.margin>
             </VBox>
-            <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="70.0" stylesheets="@css/Setup.css" text="Roll" />
-            <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="115.0" stylesheets="@css/Setup.css" text="Leave">
+            <Button fx:id="rollButton" mnemonicParsing="false" prefHeight="48.0" prefWidth="70.0" stylesheets="@css/Setup.css" text="Roll" />
+            <Button fx:id="leaveButton" mnemonicParsing="false" prefHeight="48.0" prefWidth="115.0" stylesheets="@css/Setup.css" text="Leave">
                <VBox.margin>
                   <Insets top="150.0" />
                </VBox.margin>

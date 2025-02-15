@@ -1,36 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefWidth="100.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.uniks.pmws2425.yahtzee.controller.subcontroller.ScorecradPlayerController">
+<VBox fx:id="playerVbox" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="864.0" prefWidth="100.0" stylesheets="@../css/Ingame.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.uniks.pmws2425.yahtzee.controller.subcontroller.ScorecardPlayerSubController">
    <children>
-      <Label text="Player" />
-      <TextField fx:id="aces" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="twos" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="threes" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="fours" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="fives" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="sixes" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="totalUp" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="bonusUp" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="totalWholeUp" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="threeKind" prefHeight="45.0" prefWidth="100.0">
+      <Label fx:id="playerNameLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" text="Player" textAlignment="CENTER" wrapText="true">
          <VBox.margin>
-            <Insets top="40.0" />
+            <Insets bottom="5.0" />
          </VBox.margin>
-      </TextField>
-      <TextField fx:id="fourKind" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="fullHouse" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="smallStraight" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="largeStraight" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="yahtzee" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="chance" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="yahtzeeBonus" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="totalLow" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="totalUpLow" prefHeight="45.0" prefWidth="100.0" />
-      <TextField fx:id="grandTotal" prefHeight="45.0" prefWidth="100.0" />
+      </Label>
+
+      <Button fx:id="aces" prefHeight="40.0" prefWidth="100.0" styleClass="border-top-bottom-right" onMouseClicked="#handleClick"/>
+      <Button fx:id="twos" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick"/>
+      <Button fx:id="threes" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick"/>
+      <Button fx:id="fours" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick"/>
+      <Button fx:id="fives" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick"/>
+      <Button fx:id="sixes" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick"/>
+
+      <Label fx:id="totalUp" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right"/>
+      <Label fx:id="bonusUp" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right"/>
+      <Label fx:id="totalWholeUp" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right"/>
+
+      <Button fx:id="threeKind" prefHeight="40.0" prefWidth="100.0" styleClass="border-top-bottom-right" onMouseClicked="#handleClick">
+         <VBox.margin>
+            <Insets top="42.0" />
+         </VBox.margin>
+      </Button>
+
+      <Button fx:id="fourKind" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick"/>
+      <Button fx:id="fullHouse" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick"/>
+      <Button fx:id="smallStraight" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick"/>
+      <Button fx:id="largeStraight" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick"/>
+      <Button fx:id="yahtzee" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick"/>
+      <Button fx:id="chance" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick"/>
+
+      <Label fx:id="yahtzeeBonus" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right"/>
+      <Label fx:id="totalLow" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right"/>
+      <Label fx:id="totalUpLow" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right"/>
+      <Label fx:id="grandTotal" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right"/>
    </children>
 </VBox>

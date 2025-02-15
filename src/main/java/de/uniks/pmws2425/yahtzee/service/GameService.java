@@ -27,4 +27,8 @@ public class GameService {
                     .setUpperSection(new UpperSection());
         }
     }
+
+    public Game getGame() {
+        return game;
+    }
 }
