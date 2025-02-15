@@ -1,0 +1,93 @@
+/* Border on all sides */
+.border-all {
+    -fx-border-color: black;
+    -fx-border-width: 1;
+    -fx-border-style: solid;
+}
+
+/* Single-side borders */
+.border-top {
+    -fx-border-color: black transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-border-style: solid;
+}
+
+.border-bottom {
+    -fx-border-color: transparent transparent black transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-style: solid;
+}
+
+.border-left {
+    -fx-border-color: transparent transparent transparent black;
+    -fx-border-width: 0 0 0 1;
+    -fx-border-style: solid;
+}
+
+.border-right {
+    -fx-border-color: transparent black transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-border-style: solid;
+}
+
+/* Two-side borders */
+.border-top-bottom {
+    -fx-border-color: black transparent black transparent;
+    -fx-border-width: 1 0 1 0;
+    -fx-border-style: solid;
+}
+
+.border-left-right {
+    -fx-border-color: transparent black transparent black;
+    -fx-border-width: 0 1 0 1;
+    -fx-border-style: solid;
+}
+
+.border-top-left {
+    -fx-border-color: black transparent transparent black;
+    -fx-border-width: 1 0 0 1;
+    -fx-border-style: solid;
+}
+
+.border-top-right {
+    -fx-border-color: black black transparent transparent;
+    -fx-border-width: 1 1 0 0;
+    -fx-border-style: solid;
+}
+
+.border-bottom-left {
+    -fx-border-color: transparent transparent black black;
+    -fx-border-width: 0 0 1 1;
+    -fx-border-style: solid;
+}
+
+.border-bottom-right {
+    -fx-border-color: transparent black black transparent;
+    -fx-border-width: 0 1 1 0;
+    -fx-border-style: solid;
+}
+
+/* Three-side borders */
+.border-top-left-right {
+    -fx-border-color: black black transparent black;
+    -fx-border-width: 1 1 0 1;
+    -fx-border-style: solid;
+}
+
+.border-top-bottom-left {
+    -fx-border-color: black transparent black black;
+    -fx-border-width: 1 0 1 1;
+    -fx-border-style: solid;
+}
+
+.border-top-bottom-right {
+    -fx-border-color: black black black transparent;
+    -fx-border-width: 1 1 1 0;
+    -fx-border-style: solid;
+}
+
+.border-bottom-left-right {
+    -fx-border-color: transparent black black black;
+    -fx-border-width: 0 1 1 1;
+    -fx-border-style: solid;
+}

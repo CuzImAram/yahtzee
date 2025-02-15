@@ -2,6 +2,7 @@ package de.uniks.pmws2425.yahtzee.controller;
 
 import de.uniks.pmws2425.yahtzee.App;
 import de.uniks.pmws2425.yahtzee.Main;
+import de.uniks.pmws2425.yahtzee.model.Player;
 import de.uniks.pmws2425.yahtzee.service.GameService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -11,10 +12,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 public class SetupController implements Controller {
     // FXML
@@ -130,6 +128,16 @@ public class SetupController implements Controller {
     private void startGameButton() {
         startButton.setOnAction(event -> {
             if (validatePlayerNames()) {
+                List<Player> players = new ArrayList<>();
+                players.add(new Player().setName(player1Field.getText().trim()));
+                players.add(new Player().setName(player2Field.getText().trim()));
+                if (numPlayers >= 3) {
+                    players.add(new Player().setName(player3Field.getText().trim()));
+                }
+                if (numPlayers >= 4) {
+                    players.add(new Player().setName(player4Field.getText().trim()));
+                }
+                gameService.init(players);
                 app.show(new IngameController(app, gameService));
             }
         });
