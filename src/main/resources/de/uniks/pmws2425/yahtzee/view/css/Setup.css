@@ -11,28 +11,30 @@
 }
 
 .button {
-    -fx-background-color: #2196F3;
-    -fx-text-fill: white;
-    -fx-font-weight: 600;
-    -fx-background-radius: 4;
-    -fx-border-radius: 4;
-    -fx-padding: 8 16;
-    -fx-background-insets: 0;
-    -fx-border-insets: 0;
-    -fx-cursor: hand;
+    -fx-alignment: center;
+    -fx-background-color: #BBDEFB;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-width: 0;
     -fx-border-color: transparent;
+    -fx-text-fill: #2a1f62;
+    -fx-font-family: "Cascadia Code", Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+    -fx-font-size: 12px;
+    -fx-padding: 15px;
+    -fx-min-height: 48px;
+    -fx-effect: dropshadow(gaussian, rgba(29, 13, 202, 0.1), 10, 0, 0, 3);
+    -fx-cursor: hand;
+    -fx-wrap-text: true;
 }
 
 .button:hover {
-    -fx-background-color: #42A5F5;
+    -fx-background-color: #90CAF9;
+    -fx-effect: dropshadow(gaussian, rgba(29, 13, 202, 0.15), 15, 0, 0, 4);
 }
 
 .button:focused {
-    -fx-focus-color: transparent;
-    -fx-faint-focus-color: transparent;
-    -fx-border-color: transparent;
-    -fx-border-width: 0;
-    -fx-padding: 8 16;
+    -fx-border-color: #4285f4;
+    -fx-border-width: 2px;
 }
 
 .button.number-button {
@@ -40,9 +42,8 @@
 }
 
 .button:pressed {
-    -fx-background-color: #1E88E5;
-    -fx-padding: 8 16;
-    -fx-background-insets: 0;
+    -fx-background-color: #64B5F6;
+    -fx-effect: dropshadow(gaussian, rgba(29, 13, 202, 0.2), 15, 0, 0, 5);
 }
 
 .button.number-button.selected {
@@ -52,7 +53,7 @@
 
 .text-field {
     -fx-pref-width: 250;
-    -fx-font-size: 14px;
+    -fx-font-size: 12px;
     -fx-background-color: #FFFFFF;
     -fx-background-radius: 4;
     -fx-border-radius: 4;

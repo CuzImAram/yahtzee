@@ -130,8 +130,7 @@ public class SetupController implements Controller {
     private void startGameButton() {
         startButton.setOnAction(event -> {
             if (validatePlayerNames()) {
-                //app.show(new IngameController(app, gameService));
-                System.out.println("Start Game");
+                app.show(new IngameController(app, gameService));
             }
         });
     }
