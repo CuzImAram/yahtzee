@@ -1,4 +1,5 @@
 - c: 	org.fulib.classmodel.ClassModel
+  classes: 	lowerSection 	player 	upperSection 	game 	dice
   defaultCollectionType: 	c1
   defaultPropertyStyle: 	Bean
   defaultRoleType: 	"java.util.ArrayList<%s>"
@@ -6,10 +7,314 @@
   packageName: 	de.uniks.pmws2425.yahtzee.model
   packageSrcFolder: 	"src/main/java/de/uniks/pmws2425/yahtzee/model"
 
+- lowerSection: 	org.fulib.classmodel.Clazz
+  attributes: 	lowerSection_three_of_a_kind 	lowerSection_four_of_a_kind 	lowerSection_full_house 	lowerSection_small_straight 	lowerSection_large_straight 	lowerSection_yahtzee 	lowerSection_chance
+  model: 	c
+  modified: 	false
+  name: 	LowerSection
+  propertyStyle: 	Bean
+  roles: 	lowerSection_player
+
+- player: 	org.fulib.classmodel.Clazz
+  attributes: 	player_name 	player_score 	player_roll_counter 	player_yahtzee_bonus
+  model: 	c
+  modified: 	false
+  name: 	Player
+  propertyStyle: 	Bean
+  roles: 	player_lowerSection 	player_upperSection 	player_game
+
+- upperSection: 	org.fulib.classmodel.Clazz
+  attributes: 	upperSection_ones 	upperSection_twos 	upperSection_threes 	upperSection_fives 	upperSection_sixes 	upperSection_bonus
+  model: 	c
+  modified: 	false
+  name: 	UpperSection
+  propertyStyle: 	Bean
+  roles: 	upperSection_player
+
+- game: 	org.fulib.classmodel.Clazz
+  attributes: 	game_name
+  model: 	c
+  modified: 	false
+  name: 	Game
+  propertyStyle: 	Bean
+  roles: 	game_players 	game_dice
+
+- dice: 	org.fulib.classmodel.Clazz
+  attributes: 	dice_value 	dice_held
+  model: 	c
+  modified: 	false
+  name: 	Dice
+  propertyStyle: 	Bean
+  roles: 	dice_game
+
 - c1: 	org.fulib.classmodel.CollectionType
   implClass: 	class java.util.ArrayList
   implTemplate: 	"java.util.ArrayList<%s>"
   itf: 	org.fulib.classmodel.CollectionInterface.List
   qualifiedImplName: 	java.util.ArrayList
   simpleImplName: 	ArrayList
+
+- lowerSection_three_of_a_kind: 	org.fulib.classmodel.Attribute
+  clazz: 	lowerSection
+  id: 	LowerSection_three_of_a_kind
+  modified: 	false
+  name: 	three_of_a_kind
+  propertyStyle: 	Bean
+  type: 	Integer
+  typeSignature: 	Integer
+
+- lowerSection_four_of_a_kind: 	org.fulib.classmodel.Attribute
+  clazz: 	lowerSection
+  id: 	LowerSection_four_of_a_kind
+  modified: 	false
+  name: 	four_of_a_kind
+  propertyStyle: 	Bean
+  type: 	Integer
+  typeSignature: 	Integer
+
+- lowerSection_full_house: 	org.fulib.classmodel.Attribute
+  clazz: 	lowerSection
+  id: 	LowerSection_full_house
+  modified: 	false
+  name: 	full_house
+  propertyStyle: 	Bean
+  type: 	Integer
+  typeSignature: 	Integer
+
+- lowerSection_small_straight: 	org.fulib.classmodel.Attribute
+  clazz: 	lowerSection
+  id: 	LowerSection_small_straight
+  modified: 	false
+  name: 	small_straight
+  propertyStyle: 	Bean
+  type: 	Integer
+  typeSignature: 	Integer
+
+- lowerSection_large_straight: 	org.fulib.classmodel.Attribute
+  clazz: 	lowerSection
+  id: 	LowerSection_large_straight
+  modified: 	false
+  name: 	large_straight
+  propertyStyle: 	Bean
+  type: 	Integer
+  typeSignature: 	Integer
+
+- lowerSection_yahtzee: 	org.fulib.classmodel.Attribute
+  clazz: 	lowerSection
+  id: 	LowerSection_yahtzee
+  modified: 	false
+  name: 	yahtzee
+  propertyStyle: 	Bean
+  type: 	Integer
+  typeSignature: 	Integer
+
+- lowerSection_chance: 	org.fulib.classmodel.Attribute
+  clazz: 	lowerSection
+  id: 	LowerSection_chance
+  modified: 	false
+  name: 	chance
+  propertyStyle: 	Bean
+  type: 	Integer
+  typeSignature: 	Integer
+
+- lowerSection_player: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	1
+  clazz: 	lowerSection
+  id: 	LowerSection_player
+  modified: 	false
+  name: 	player
+  other: 	player_lowerSection
+  propertyStyle: 	Bean
+
+- player_name: 	org.fulib.classmodel.Attribute
+  clazz: 	player
+  id: 	Player_name
+  modified: 	false
+  name: 	name
+  propertyStyle: 	Bean
+  type: 	String
+  typeSignature: 	String
+
+- player_score: 	org.fulib.classmodel.Attribute
+  clazz: 	player
+  id: 	Player_score
+  modified: 	false
+  name: 	score
+  propertyStyle: 	Bean
+  type: 	int
+  typeSignature: 	int
+
+- player_roll_counter: 	org.fulib.classmodel.Attribute
+  clazz: 	player
+  id: 	Player_roll_counter
+  modified: 	false
+  name: 	roll_counter
+  propertyStyle: 	Bean
+  type: 	int
+  typeSignature: 	int
+
+- player_yahtzee_bonus: 	org.fulib.classmodel.Attribute
+  clazz: 	player
+  id: 	Player_yahtzee_bonus
+  modified: 	false
+  name: 	yahtzee_bonus
+  propertyStyle: 	Bean
+  type: 	int
+  typeSignature: 	int
+
+- player_lowerSection: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	1
+  clazz: 	player
+  id: 	Player_lowerSection
+  modified: 	false
+  name: 	lowerSection
+  other: 	lowerSection_player
+  propertyStyle: 	Bean
+
+- player_upperSection: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	1
+  clazz: 	player
+  id: 	Player_upperSection
+  modified: 	false
+  name: 	upperSection
+  other: 	upperSection_player
+  propertyStyle: 	Bean
+
+- player_game: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	1
+  clazz: 	player
+  id: 	Player_game
+  modified: 	false
+  name: 	game
+  other: 	game_players
+  propertyStyle: 	Bean
+
+- upperSection_ones: 	org.fulib.classmodel.Attribute
+  clazz: 	upperSection
+  id: 	UpperSection_ones
+  modified: 	false
+  name: 	ones
+  propertyStyle: 	Bean
+  type: 	Integer
+  typeSignature: 	Integer
+
+- upperSection_twos: 	org.fulib.classmodel.Attribute
+  clazz: 	upperSection
+  id: 	UpperSection_twos
+  modified: 	false
+  name: 	twos
+  propertyStyle: 	Bean
+  type: 	Integer
+  typeSignature: 	Integer
+
+- upperSection_threes: 	org.fulib.classmodel.Attribute
+  clazz: 	upperSection
+  id: 	UpperSection_threes
+  modified: 	false
+  name: 	threes
+  propertyStyle: 	Bean
+  type: 	Integer
+  typeSignature: 	Integer
+
+- upperSection_fives: 	org.fulib.classmodel.Attribute
+  clazz: 	upperSection
+  id: 	UpperSection_fives
+  modified: 	false
+  name: 	fives
+  propertyStyle: 	Bean
+  type: 	Integer
+  typeSignature: 	Integer
+
+- upperSection_sixes: 	org.fulib.classmodel.Attribute
+  clazz: 	upperSection
+  id: 	UpperSection_sixes
+  modified: 	false
+  name: 	sixes
+  propertyStyle: 	Bean
+  type: 	Integer
+  typeSignature: 	Integer
+
+- upperSection_bonus: 	org.fulib.classmodel.Attribute
+  clazz: 	upperSection
+  id: 	UpperSection_bonus
+  modified: 	false
+  name: 	bonus
+  propertyStyle: 	Bean
+  type: 	Integer
+  typeSignature: 	Integer
+
+- upperSection_player: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	1
+  clazz: 	upperSection
+  id: 	UpperSection_player
+  modified: 	false
+  name: 	player
+  other: 	player_upperSection
+  propertyStyle: 	Bean
+
+- game_name: 	org.fulib.classmodel.Attribute
+  clazz: 	game
+  id: 	Game_name
+  modified: 	false
+  name: 	name
+  propertyStyle: 	Bean
+  type: 	String
+  typeSignature: 	String
+
+- game_players: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	42
+  clazz: 	game
+  collectionType: 	c1
+  id: 	Game_players
+  modified: 	false
+  name: 	players
+  other: 	player_game
+  propertyStyle: 	Bean
+  roleType: 	"java.util.ArrayList<%s>"
+
+- game_dice: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	42
+  clazz: 	game
+  collectionType: 	c1
+  id: 	Game_dice
+  modified: 	false
+  name: 	dice
+  other: 	dice_game
+  propertyStyle: 	Bean
+  roleType: 	"java.util.ArrayList<%s>"
+
+- dice_value: 	org.fulib.classmodel.Attribute
+  clazz: 	dice
+  id: 	Dice_value
+  modified: 	false
+  name: 	value
+  propertyStyle: 	Bean
+  type: 	int
+  typeSignature: 	int
+
+- dice_held: 	org.fulib.classmodel.Attribute
+  clazz: 	dice
+  id: 	Dice_held
+  modified: 	false
+  name: 	held
+  propertyStyle: 	Bean
+  type: 	boolean
+  typeSignature: 	boolean
+
+- dice_game: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	1
+  clazz: 	dice
+  id: 	Dice_game
+  modified: 	false
+  name: 	game
+  other: 	game_dice
+  propertyStyle: 	Bean
 
