@@ -13,33 +13,33 @@
          </VBox.margin>
       </Label>
 
-      <Button fx:id="aces" prefHeight="40.0" prefWidth="100.0" styleClass="border-top-bottom-right" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" disable="true"/>
-      <Button fx:id="twos" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" disable="true"/>
-      <Button fx:id="threes" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" disable="true"/>
-      <Button fx:id="fours" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" disable="true"/>
-      <Button fx:id="fives" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" disable="true"/>
-      <Button fx:id="sixes" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" disable="true"/>
+      <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-top-bottom-right" />
+      <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
 
-      <Label fx:id="totalUp" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right"/>
-      <Label fx:id="bonusUp" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right"/>
-      <Label fx:id="totalWholeUp" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right"/>
+      <Label prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Label prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Label prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
 
-      <Button fx:id="threeKind" prefHeight="40.0" prefWidth="100.0" styleClass="border-top-bottom-right" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" disable="true">
+      <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-top-bottom-right">
          <VBox.margin>
             <Insets top="42.0" />
          </VBox.margin>
       </Button>
 
-      <Button fx:id="fourKind" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" disable="true"/>
-      <Button fx:id="fullHouse" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" disable="true"/>
-      <Button fx:id="smallStraight" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" disable="true"/>
-      <Button fx:id="largeStraight" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" disable="true"/>
-      <Button fx:id="yahtzee" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" disable="true"/>
-      <Button fx:id="chance" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" disable="true"/>
+      <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
 
-      <Label fx:id="yahtzeeBonus" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right"/>
-      <Label fx:id="totalLow" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right"/>
-      <Label fx:id="totalUpLow" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right"/>
-      <Label fx:id="grandTotal" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right"/>
+      <Label prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Label prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Label prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Label prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
    </children>
 </VBox>

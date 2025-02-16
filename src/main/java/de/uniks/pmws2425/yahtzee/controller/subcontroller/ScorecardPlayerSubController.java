@@ -132,7 +132,8 @@ public class ScorecardPlayerSubController implements Controller {
 
         int index = parentVBox.getChildren().indexOf(button);
 
-        gameService.calcScore(index, currentPlayer);
+        int score = gameService.calcScore(index, currentPlayer);
+        button.setText(String.valueOf(score));
     }
 
     @FXML
