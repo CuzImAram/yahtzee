@@ -11,6 +11,7 @@ public class Player
    public static final String PROPERTY_UPPER_SECTION = "upperSection";
    public static final String PROPERTY_GAME = "game";
    public static final String PROPERTY_ROLL_COUNTER = "rollCounter";
+   public static final String PROPERTY_NEXT = "next";
    private String name;
    private int score;
    private int yahtzee_bonus;
@@ -19,6 +20,7 @@ public class Player
    private Game game;
    protected PropertyChangeSupport listeners;
    private int rollCounter;
+   private Player next;
 
    public String getName()
    {
@@ -170,6 +172,24 @@ public class Player
       final int oldValue = this.rollCounter;
       this.rollCounter = value;
       this.firePropertyChange(PROPERTY_ROLL_COUNTER, oldValue, value);
+      return this;
+   }
+
+   public Player getNext()
+   {
+      return this.next;
+   }
+
+   public Player setNext(Player value)
+   {
+      if (Objects.equals(value, this.next))
+      {
+         return this;
+      }
+
+      final Player oldValue = this.next;
+      this.next = value;
+      this.firePropertyChange(PROPERTY_NEXT, oldValue, value);
       return this;
    }
 

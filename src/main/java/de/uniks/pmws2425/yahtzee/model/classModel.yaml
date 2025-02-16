@@ -16,7 +16,7 @@
   roles: 	lowerSection_player
 
 - player: 	org.fulib.classmodel.Clazz
-  attributes: 	player_name 	player_score 	player_rollCounter 	player_yahtzee_bonus
+  attributes: 	player_name 	player_score 	player_rollCounter 	player_yahtzee_bonus 	player_next
   model: 	c
   modified: 	false
   name: 	Player
@@ -162,6 +162,15 @@
   propertyStyle: 	Bean
   type: 	int
   typeSignature: 	int
+
+- player_next: 	org.fulib.classmodel.Attribute
+  clazz: 	player
+  id: 	Player_next
+  modified: 	false
+  name: 	next
+  propertyStyle: 	Bean
+  type: 	Player
+  typeSignature: 	Player
 
 - player_lowerSection: 	org.fulib.classmodel.AssocRole
   aggregation: 	false

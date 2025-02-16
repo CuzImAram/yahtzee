@@ -1,6 +1,7 @@
 package de.uniks.pmws2425.yahtzee.service;
 
 import de.uniks.pmws2425.yahtzee.model.*;
+import javafx.scene.control.Button;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,15 +24,16 @@ public class GameService {
 
         game.withPlayers(players);
 
-        for (Player player : players) {
-            player.setLowerSection(new LowerSection())
-                    .setUpperSection(new UpperSection());
+        for (int i = 0; i < players.size(); i++) {
+            players.get(i).setLowerSection(new LowerSection())
+                    .setUpperSection(new UpperSection())
+                    .setNext(players.get((i + 1) % players.size()));
         }
     }
 
-    public Game getGame() {
-        return game;
-    }
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /// Logic                                                                                                        ///
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     public void roll(Player player) {
         for (Dice dice : game.getDice()) {
@@ -42,9 +44,32 @@ public class GameService {
         player.setRollCounter(player.getRollCounter() + 1);
     }
 
+    public int calcScore(int index, Player player) {
+        List<Dice> dice = game.getDice();
+
+        return 1;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /// help                                                                                                         ///
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
     public void holdAllDice() {
         for (Dice dice : game.getDice()) {
             dice.setHeld(true);
         }
     }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /// Getter                                                                                                       ///
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    public Game getGame() {
+        return game;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ///                                                                                                              ///
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 }

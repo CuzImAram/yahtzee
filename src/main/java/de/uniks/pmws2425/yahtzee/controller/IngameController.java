@@ -9,6 +9,7 @@ import de.uniks.pmws2425.yahtzee.model.Player;
 import de.uniks.pmws2425.yahtzee.service.GameService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -16,6 +17,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -82,8 +84,8 @@ public class IngameController implements Controller {
 
     @Override
     public Parent render() throws IOException {
-        startView();
         createPlayerInputFields();
+        startView();
 
         leaveGameButton();
         rollDiceButton();
@@ -102,7 +104,7 @@ public class IngameController implements Controller {
 
     private void createPlayerInputFields() throws IOException {
         for (int i = 0; i < gameService.getGame().getPlayers().size(); i++) {
-            spsc = new ScorecardPlayerSubController(gameService, i);
+            spsc = new ScorecardPlayerSubController(gameService, i, currentPlayer);
             spsc.init();
             Parent render = spsc.render();
             playerInputFields.getChildren().add(render);
@@ -129,7 +131,11 @@ public class IngameController implements Controller {
 
     private void rollDiceButton() {
         rollButton.setOnAction(event -> {
+
             int rollCounter = currentPlayer.getRollCounter();
+            if (rollCounter == 0)  {
+               disableAllButtonsExcept(currentPlayer.getName());
+            }
 
             if (rollCounter < MAX_ROLLS) {
                 gameService.roll(currentPlayer);
@@ -203,6 +209,20 @@ public class IngameController implements Controller {
             text = currentPlayer + " can throw the dice " + diff + (diff == 1 ? " time" : " times") + " again";
         }
         rollCountLabel.setText(text);
+    }
+
+    public void disableAllButtonsExcept(String vboxId) {
+        for (Node node : playerInputFields.getChildren()) {
+            if (node instanceof VBox vbox) {
+                boolean isTargetVBox = vbox.getId().equals(vboxId);
+
+                for (Node child : vbox.getChildren()) {
+                    if (child instanceof Button button && button.getText().isEmpty()) {
+                        button.setDisable(!isTargetVBox);
+                    }
+                }
+            }
+        }
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

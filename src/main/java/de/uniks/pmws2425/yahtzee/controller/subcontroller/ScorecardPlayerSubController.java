@@ -67,12 +67,14 @@ public class ScorecardPlayerSubController implements Controller {
     private GameService gameService;
     private List<Player> players;
     private int playerIndex;
+    private Player currentPlayer;
     private Parent parent;
 
-    public ScorecardPlayerSubController(GameService gameService, int i) {
+    public ScorecardPlayerSubController(GameService gameService, int i, Player currentPlayer) {
         this.gameService = gameService;
         this.players = gameService.getGame().getPlayers();
         this.playerIndex = i;
+        this.currentPlayer = currentPlayer;
     }
 
     @Override
@@ -108,18 +110,39 @@ public class ScorecardPlayerSubController implements Controller {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     private void startView() {
-        playerNameLabel.setText(players.get(playerIndex).getName());
-        playerVbox.setId("player" + playerIndex + "Vbox");
+        String playerName = players.get(playerIndex).getName();
+        playerNameLabel.setText(playerName);
+        playerVbox.setId(playerName);
     }
 
     @FXML
     public void handleClick(MouseEvent mouseEvent) {
-        if (mouseEvent.getSource() instanceof Button) {
-            Button clickedButton = (Button) mouseEvent.getSource();
-            clickedButton.setText(clickedButton.getId());
-            clickedButton.setDisable(true);
+        Button button = (Button) mouseEvent.getSource();
+        VBox parentVBox = (VBox) button.getParent();
+
+        int index = parentVBox.getChildren().indexOf(button);
+
+        button.setDisable(true);
+    }
+
+    @FXML
+    public void handleMouseEnter(MouseEvent mouseEvent) {
+        Button button = (Button) mouseEvent.getSource();
+        VBox parentVBox = (VBox) button.getParent();
+
+        int index = parentVBox.getChildren().indexOf(button);
+
+        gameService.calcScore(index, currentPlayer);
+    }
+
+    @FXML
+    public void handleMouseExit(MouseEvent mouseEvent) {
+        Button button = (Button) mouseEvent.getSource();
+        if (!button.isDisabled()) {
+            button.setText("");
         }
     }
+
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ///                                                                                                              ///

@@ -33,6 +33,7 @@ public class GenModel implements ClassModelDecorator {
         int score;
         int rollCounter;
         int yahtzee_bonus;
+        Player next;
 
         @Link("players")
         Game game;
