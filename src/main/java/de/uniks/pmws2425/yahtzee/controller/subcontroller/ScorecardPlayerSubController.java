@@ -2,6 +2,7 @@ package de.uniks.pmws2425.yahtzee.controller.subcontroller;
 
 import de.uniks.pmws2425.yahtzee.Main;
 import de.uniks.pmws2425.yahtzee.controller.Controller;
+import de.uniks.pmws2425.yahtzee.model.Game;
 import de.uniks.pmws2425.yahtzee.model.Player;
 import de.uniks.pmws2425.yahtzee.service.GameService;
 import javafx.fxml.FXML;
@@ -15,66 +16,42 @@ import javafx.scene.layout.VBox;
 import java.io.IOException;
 import java.util.List;
 
+import static de.uniks.pmws2425.yahtzee.Constants.YAHTZEE_BONUS_POINTS;
+
 public class ScorecardPlayerSubController implements Controller {
 
     // FXML
     @FXML
     public Label playerNameLabel;
     @FXML
-    public Button aces;
-    @FXML
-    public Button twos;
-    @FXML
-    public Button threes;
-    @FXML
-    public Button fours;
-    @FXML
-    public Button fives;
-    @FXML
-    public Button sixes;
+    public VBox playerVbox;
     @FXML
     public Label totalUp;
     @FXML
     public Label bonusUp;
     @FXML
-    public Label totalWholeUp;
-    @FXML
-    public Button threeKind;
-    @FXML
-    public Button fourKind;
-    @FXML
-    public Button fullHouse;
-    @FXML
-    public Button smallStraight;
-    @FXML
-    public Button largeStraight;
-    @FXML
-    public Button yahtzee;
-    @FXML
-    public Button chance;
+    public Label totalUpSec;
     @FXML
     public Label yahtzeeBonus;
     @FXML
-    public Label totalLow;
+    public Label totalLowSec;
     @FXML
-    public Label totalUpLow;
+    public Label totalUpSecLow;
     @FXML
     public Label grandTotal;
-    @FXML
-    public VBox playerVbox;
 
 
     private GameService gameService;
     private List<Player> players;
     private int playerIndex;
-    private Player currentPlayer;
+    private Game game;
     private Parent parent;
 
-    public ScorecardPlayerSubController(GameService gameService, int i, Player currentPlayer) {
+    public ScorecardPlayerSubController(GameService gameService, int i, Game game) {
         this.gameService = gameService;
-        this.players = gameService.getGame().getPlayers();
+        this.game = game;
+        this.players = game.getPlayers();
         this.playerIndex = i;
-        this.currentPlayer = currentPlayer;
     }
 
     @Override
@@ -115,15 +92,73 @@ public class ScorecardPlayerSubController implements Controller {
         playerVbox.setId(playerName);
     }
 
+    private void updateViewAfterClick(int index, int score, Button button) {
+        button.setText(String.valueOf(score));
+        button.setDisable(true);
+
+        if (index <= 6) {
+            viewUpperSection(score);
+        } else {
+            viewLowerSection(score, index);
+        }
+    }
+
+    private void viewUpperSection(int score) {
+        int oldTotalUp = 0;
+        if (!totalUp.getText().isEmpty()) {
+            oldTotalUp = Integer.parseInt(totalUp.getText());
+        }
+        totalUp.setText(String.valueOf(oldTotalUp + score));
+        Integer bonus = game.getCurrentPlayer().getUpperSection().getBonus();
+        int totalUpSecInt = oldTotalUp + score;
+        if (bonus != null) {
+            bonusUp.setText(String.valueOf(bonus));
+            totalUpSecInt += bonus;
+        }
+        totalUpSec.setText(String.valueOf(totalUpSecInt));
+        totalUpSecLow.setText(String.valueOf(totalUpSecInt));
+
+        viewYahtzeeBonusAndGrandTotal();
+    }
+
+    private void viewLowerSection(int score, int index) {
+        int oldTotalLowSec = 0;
+        if (!totalLowSec.getText().isEmpty()) {
+            oldTotalLowSec = Integer.parseInt(totalLowSec.getText());
+        }
+        totalLowSec.setText(String.valueOf(oldTotalLowSec + score));
+
+        if (!totalUpSec.getText().isEmpty()) {
+            totalUpSecLow.setText(totalUpSec.getText());
+        }
+
+        viewYahtzeeBonusAndGrandTotal();
+    }
+
+    private void viewYahtzeeBonusAndGrandTotal() {
+        grandTotal.setText(String.valueOf(game.getCurrentPlayer().getScore()));
+        if (game.getCurrentPlayer().getYahtzee_bonus() > 0) {
+            yahtzeeBonus.setText(String.valueOf(game.getCurrentPlayer().getYahtzee_bonus() * YAHTZEE_BONUS_POINTS));
+        }
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /// Buttons                                                                                                      ///
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
     @FXML
     public void handleClick(MouseEvent mouseEvent) {
         Button button = (Button) mouseEvent.getSource();
         VBox parentVBox = (VBox) button.getParent();
-
         int index = parentVBox.getChildren().indexOf(button);
 
-        button.setDisable(true);
+        int score = gameService.enterScore(index, game.getCurrentPlayer());
+
+        updateViewAfterClick(index, score, button);
+
+        gameService.nextPlayer();
     }
+
 
     @FXML
     public void handleMouseEnter(MouseEvent mouseEvent) {
@@ -132,7 +167,7 @@ public class ScorecardPlayerSubController implements Controller {
 
         int index = parentVBox.getChildren().indexOf(button);
 
-        int score = gameService.calcScore(index, currentPlayer);
+        int score = gameService.calcScore(index);
         button.setText(String.valueOf(score));
     }
 

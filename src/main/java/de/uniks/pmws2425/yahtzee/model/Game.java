@@ -11,10 +11,12 @@ public class Game
    public static final String PROPERTY_NAME = "name";
    public static final String PROPERTY_PLAYERS = "players";
    public static final String PROPERTY_DICE = "dice";
+   public static final String PROPERTY_CURRENT_PLAYER = "currentPlayer";
    private String name;
    private List<Player> players;
    private List<Dice> dice;
    protected PropertyChangeSupport listeners;
+   private Player currentPlayer;
 
    public String getName()
    {
@@ -163,6 +165,24 @@ public class Game
       {
          this.withoutDice(item);
       }
+      return this;
+   }
+
+   public Player getCurrentPlayer()
+   {
+      return this.currentPlayer;
+   }
+
+   public Game setCurrentPlayer(Player value)
+   {
+      if (Objects.equals(value, this.currentPlayer))
+      {
+         return this;
+      }
+
+      final Player oldValue = this.currentPlayer;
+      this.currentPlayer = value;
+      this.firePropertyChange(PROPERTY_CURRENT_PLAYER, oldValue, value);
       return this;
    }
 

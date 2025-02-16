@@ -4,113 +4,23 @@ import java.beans.PropertyChangeSupport;
 
 public class LowerSection
 {
-   public static final String PROPERTY_THREE_OF_A_KIND = "three_of_a_kind";
-   public static final String PROPERTY_FOUR_OF_A_KIND = "four_of_a_kind";
-   public static final String PROPERTY_FULL_HOUSE = "full_house";
-   public static final String PROPERTY_SMALL_STRAIGHT = "small_straight";
-   public static final String PROPERTY_LARGE_STRAIGHT = "large_straight";
    public static final String PROPERTY_YAHTZEE = "yahtzee";
    public static final String PROPERTY_CHANCE = "chance";
    public static final String PROPERTY_PLAYER = "player";
-   private Integer three_of_a_kind;
-   private Integer four_of_a_kind;
-   private Integer full_house;
-   private Integer small_straight;
-   private Integer large_straight;
+   public static final String PROPERTY_THREE_KIND = "threeKind";
+   public static final String PROPERTY_FOUR_KIND = "fourKind";
+   public static final String PROPERTY_FULL_HOUSE = "fullHouse";
+   public static final String PROPERTY_SMALL_STRAIGHT = "smallStraight";
+   public static final String PROPERTY_LARGE_STRAIGHT = "largeStraight";
    private Integer yahtzee;
    private Integer chance;
    private Player player;
    protected PropertyChangeSupport listeners;
-
-   public Integer getThree_of_a_kind()
-   {
-      return this.three_of_a_kind;
-   }
-
-   public LowerSection setThree_of_a_kind(Integer value)
-   {
-      if (Objects.equals(value, this.three_of_a_kind))
-      {
-         return this;
-      }
-
-      final Integer oldValue = this.three_of_a_kind;
-      this.three_of_a_kind = value;
-      this.firePropertyChange(PROPERTY_THREE_OF_A_KIND, oldValue, value);
-      return this;
-   }
-
-   public Integer getFour_of_a_kind()
-   {
-      return this.four_of_a_kind;
-   }
-
-   public LowerSection setFour_of_a_kind(Integer value)
-   {
-      if (Objects.equals(value, this.four_of_a_kind))
-      {
-         return this;
-      }
-
-      final Integer oldValue = this.four_of_a_kind;
-      this.four_of_a_kind = value;
-      this.firePropertyChange(PROPERTY_FOUR_OF_A_KIND, oldValue, value);
-      return this;
-   }
-
-   public Integer getFull_house()
-   {
-      return this.full_house;
-   }
-
-   public LowerSection setFull_house(Integer value)
-   {
-      if (Objects.equals(value, this.full_house))
-      {
-         return this;
-      }
-
-      final Integer oldValue = this.full_house;
-      this.full_house = value;
-      this.firePropertyChange(PROPERTY_FULL_HOUSE, oldValue, value);
-      return this;
-   }
-
-   public Integer getSmall_straight()
-   {
-      return this.small_straight;
-   }
-
-   public LowerSection setSmall_straight(Integer value)
-   {
-      if (Objects.equals(value, this.small_straight))
-      {
-         return this;
-      }
-
-      final Integer oldValue = this.small_straight;
-      this.small_straight = value;
-      this.firePropertyChange(PROPERTY_SMALL_STRAIGHT, oldValue, value);
-      return this;
-   }
-
-   public Integer getLarge_straight()
-   {
-      return this.large_straight;
-   }
-
-   public LowerSection setLarge_straight(Integer value)
-   {
-      if (Objects.equals(value, this.large_straight))
-      {
-         return this;
-      }
-
-      final Integer oldValue = this.large_straight;
-      this.large_straight = value;
-      this.firePropertyChange(PROPERTY_LARGE_STRAIGHT, oldValue, value);
-      return this;
-   }
+   private Integer threeKind;
+   private Integer fourKind;
+   private Integer fullHouse;
+   private Integer smallStraight;
+   private Integer largeStraight;
 
    public Integer getYahtzee()
    {
@@ -172,6 +82,96 @@ public class LowerSection
          value.setLowerSection(this);
       }
       this.firePropertyChange(PROPERTY_PLAYER, oldValue, value);
+      return this;
+   }
+
+   public Integer getThreeKind()
+   {
+      return this.threeKind;
+   }
+
+   public LowerSection setThreeKind(Integer value)
+   {
+      if (Objects.equals(value, this.threeKind))
+      {
+         return this;
+      }
+
+      final Integer oldValue = this.threeKind;
+      this.threeKind = value;
+      this.firePropertyChange(PROPERTY_THREE_KIND, oldValue, value);
+      return this;
+   }
+
+   public Integer getFourKind()
+   {
+      return this.fourKind;
+   }
+
+   public LowerSection setFourKind(Integer value)
+   {
+      if (Objects.equals(value, this.fourKind))
+      {
+         return this;
+      }
+
+      final Integer oldValue = this.fourKind;
+      this.fourKind = value;
+      this.firePropertyChange(PROPERTY_FOUR_KIND, oldValue, value);
+      return this;
+   }
+
+   public Integer getFullHouse()
+   {
+      return this.fullHouse;
+   }
+
+   public LowerSection setFullHouse(Integer value)
+   {
+      if (Objects.equals(value, this.fullHouse))
+      {
+         return this;
+      }
+
+      final Integer oldValue = this.fullHouse;
+      this.fullHouse = value;
+      this.firePropertyChange(PROPERTY_FULL_HOUSE, oldValue, value);
+      return this;
+   }
+
+   public Integer getSmallStraight()
+   {
+      return this.smallStraight;
+   }
+
+   public LowerSection setSmallStraight(Integer value)
+   {
+      if (Objects.equals(value, this.smallStraight))
+      {
+         return this;
+      }
+
+      final Integer oldValue = this.smallStraight;
+      this.smallStraight = value;
+      this.firePropertyChange(PROPERTY_SMALL_STRAIGHT, oldValue, value);
+      return this;
+   }
+
+   public Integer getLargeStraight()
+   {
+      return this.largeStraight;
+   }
+
+   public LowerSection setLargeStraight(Integer value)
+   {
+      if (Objects.equals(value, this.largeStraight))
+      {
+         return this;
+      }
+
+      final Integer oldValue = this.largeStraight;
+      this.largeStraight = value;
+      this.firePropertyChange(PROPERTY_LARGE_STRAIGHT, oldValue, value);
       return this;
    }
 

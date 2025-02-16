@@ -11,6 +11,7 @@ public class UpperSection
    public static final String PROPERTY_SIXES = "sixes";
    public static final String PROPERTY_BONUS = "bonus";
    public static final String PROPERTY_PLAYER = "player";
+   public static final String PROPERTY_FOURS = "fours";
    private Integer ones;
    private Integer twos;
    private Integer threes;
@@ -19,6 +20,7 @@ public class UpperSection
    private Integer bonus;
    private Player player;
    protected PropertyChangeSupport listeners;
+   private Integer fours;
 
    public Integer getOnes()
    {
@@ -152,6 +154,24 @@ public class UpperSection
          value.setUpperSection(this);
       }
       this.firePropertyChange(PROPERTY_PLAYER, oldValue, value);
+      return this;
+   }
+
+   public Integer getFours()
+   {
+      return this.fours;
+   }
+
+   public UpperSection setFours(Integer value)
+   {
+      if (Objects.equals(value, this.fours))
+      {
+         return this;
+      }
+
+      final Integer oldValue = this.fours;
+      this.fours = value;
+      this.firePropertyChange(PROPERTY_FOURS, oldValue, value);
       return this;
    }
 

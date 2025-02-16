@@ -188,7 +188,7 @@
                               <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" styleClass="border-bottom-left-right">
                                  <children>
                                     <Label alignment="CENTER" minWidth="50" text="BONUS" />
-                                    <Label text="if total ≥ 63" />
+                                    <Label fx:id="bonusThrLabel" text="if total ≥ 63" />
                                  </children>
                               </VBox>
                            </children>
@@ -197,7 +197,7 @@
                            <children>
                               <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" styleClass="border-bottom-right">
                                  <children>
-                                    <Label text="SCORE 35" />
+                                    <Label fx:id="bonusPtsLabel" text="SCORE 35" />
                                  </children>
                               </VBox>
                            </children>
@@ -482,27 +482,27 @@
                         <Insets bottom="5.0" />
                      </padding>
                   </Label>
-                  <ImageView fx:id="die1" fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#clickDice">
+                  <ImageView fx:id="die1" fitHeight="70.0" fitWidth="70.0" onMouseClicked="#clickDice" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../dice/die_1.png" />
                      </image>
                   </ImageView>
-                  <ImageView fx:id="die2" fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#clickDice">
+                  <ImageView fx:id="die2" fitHeight="70.0" fitWidth="70.0" onMouseClicked="#clickDice" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../dice/die_2.png" />
                      </image>
                   </ImageView>
-                  <ImageView fx:id="die3" fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#clickDice">
+                  <ImageView fx:id="die3" fitHeight="70.0" fitWidth="70.0" onMouseClicked="#clickDice" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../dice/die_3.png" />
                      </image>
                   </ImageView>
-                  <ImageView fx:id="die4" fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#clickDice">
+                  <ImageView fx:id="die4" fitHeight="70.0" fitWidth="70.0" onMouseClicked="#clickDice" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../dice/die_4.png" />
                      </image>
                   </ImageView>
-                  <ImageView fx:id="die5" fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#clickDice">
+                  <ImageView fx:id="die5" fitHeight="70.0" fitWidth="70.0" onMouseClicked="#clickDice" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../dice/die_5.png" />
                      </image>

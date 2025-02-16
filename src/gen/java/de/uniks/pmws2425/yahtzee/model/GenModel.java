@@ -20,6 +20,7 @@ public class GenModel implements ClassModelDecorator {
 
     class Game {
         String name;
+        Player currentPlayer;
 
         @Link("game")
         List<Player> players;
@@ -49,6 +50,7 @@ public class GenModel implements ClassModelDecorator {
         Integer ones;
         Integer twos;
         Integer threes;
+        Integer fours;
         Integer fives;
         Integer sixes;
         Integer bonus;
@@ -58,11 +60,11 @@ public class GenModel implements ClassModelDecorator {
     }
 
     class LowerSection {
-        Integer three_of_a_kind;
-        Integer four_of_a_kind;
-        Integer full_house;
-        Integer small_straight;
-        Integer large_straight;
+        Integer threeKind;
+        Integer fourKind;
+        Integer fullHouse;
+        Integer smallStraight;
+        Integer largeStraight;
         Integer yahtzee;
         Integer chance;
 

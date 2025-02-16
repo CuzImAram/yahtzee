@@ -20,9 +20,9 @@
       <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
       <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
 
-      <Label prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
-      <Label prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
-      <Label prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Label fx:id="totalUp" alignment="CENTER" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Label fx:id="bonusUp" alignment="CENTER" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Label fx:id="totalUpSec" alignment="CENTER" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
 
       <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-top-bottom-right">
          <VBox.margin>
@@ -37,9 +37,9 @@
       <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
       <Button disable="true" onMouseClicked="#handleClick" onMouseEntered="#handleMouseEnter" onMouseExited="#handleMouseExit" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
 
-      <Label prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
-      <Label prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
-      <Label prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
-      <Label prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Label fx:id="yahtzeeBonus" alignment="CENTER" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Label fx:id="totalLowSec" alignment="CENTER" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Label fx:id="totalUpSecLow" alignment="CENTER" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
+      <Label fx:id="grandTotal" alignment="CENTER" prefHeight="40.0" prefWidth="100.0" styleClass="border-bottom-right" />
    </children>
 </VBox>

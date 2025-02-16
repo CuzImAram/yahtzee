@@ -19,13 +19,12 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
-import static de.uniks.pmws2425.yahtzee.Constants.DICE_IMAGE_PATH;
-import static de.uniks.pmws2425.yahtzee.Constants.MAX_ROLLS;
+import static de.uniks.pmws2425.yahtzee.Constants.*;
 
 public class IngameController implements Controller {
     @FXML
@@ -46,11 +45,19 @@ public class IngameController implements Controller {
     public ImageView die4;
     @FXML
     public ImageView die5;
+    @FXML
+    public Label bonusThrLabel;
+    @FXML
+    public Label bonusPtsLabel;
+
     private List<ImageView> diceImages = new ArrayList<>();
     private boolean[] heldDice;
 
     private ScorecardPlayerSubController spsc;
     private List<Controller> subControllers = new ArrayList<>();
+
+    private Map<PropertyChangeListener, Game> gameListenerMap = new HashMap<>();
+    private PropertyChangeListener currentPlayerNextListener;
 
     private App app;
     private GameService gameService;
@@ -62,7 +69,7 @@ public class IngameController implements Controller {
         this.app = app;
         this.gameService = gameService;
         this.game = gameService.getGame();
-        this.currentPlayer = game.getPlayers().getFirst();
+        this.currentPlayer = game.getCurrentPlayer();
     }
 
     @Override
@@ -89,12 +96,20 @@ public class IngameController implements Controller {
 
         leaveGameButton();
         rollDiceButton();
+
+        ingameListener();
         return parent;
     }
 
     @Override
     public void destroy() {
+        gameListenerMap.forEach((propertyChangeListener, game) -> {
+            game.listeners().removePropertyChangeListener(propertyChangeListener);
+        });
+
         subControllers.forEach(Controller::destroy);
+
+        gameListenerMap.clear();
         subControllers.clear();
     }
 
@@ -104,7 +119,7 @@ public class IngameController implements Controller {
 
     private void createPlayerInputFields() throws IOException {
         for (int i = 0; i < gameService.getGame().getPlayers().size(); i++) {
-            spsc = new ScorecardPlayerSubController(gameService, i, currentPlayer);
+            spsc = new ScorecardPlayerSubController(gameService, i, game);
             spsc.init();
             Parent render = spsc.render();
             playerInputFields.getChildren().add(render);
@@ -116,7 +131,35 @@ public class IngameController implements Controller {
         rollCountLabel.setText(game.getPlayers().getFirst() + " can throw the dice " + MAX_ROLLS + " times again");
         diceImages.addAll(List.of(die1, die2, die3, die4, die5));
         heldDice = new boolean[diceImages.size()];
+        bonusThrLabel.setText("if total ≥ " + BONUS_THRESHOLD);
+        bonusPtsLabel.setText("Bonus: " + BONUS_POINTS);
     }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /// Listener                                                                                                     ///
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    private void ingameListener() {
+        currentPlayerNextListener = this::currentPlayerNextListener;
+        game.listeners().addPropertyChangeListener(Game.PROPERTY_CURRENT_PLAYER, currentPlayerNextListener);
+        gameListenerMap.put(currentPlayerNextListener, game);
+    }
+
+    private void currentPlayerNextListener(PropertyChangeEvent propertyChangeEvent) {
+        currentPlayer = (Player) propertyChangeEvent.getNewValue();
+
+        helpCounterText(currentPlayer, false);
+        heldDice = new boolean[diceImages.size()];
+        rollButton.setDisable(false);
+        diceImages.forEach(iv -> iv.setDisable(false));
+        for (int i = 0; i < game.getDice().size(); i++) {
+            Dice dice = game.getDice().get(i);
+            dice.setHeld(false);
+            setDiceImage(diceImages.get(i), i + 1, dice.isHeld(), 0);
+        }
+        disableAllButtons();
+    }
+
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// Buttons                                                                                                      ///
@@ -209,6 +252,18 @@ public class IngameController implements Controller {
             text = currentPlayer + " can throw the dice " + diff + (diff == 1 ? " time" : " times") + " again";
         }
         rollCountLabel.setText(text);
+    }
+
+    public void disableAllButtons() {
+        for (Node node : playerInputFields.getChildren()) {
+            if (node instanceof VBox vbox) {
+                for (Node child : vbox.getChildren()) {
+                    if (child instanceof Button button) {
+                        button.setDisable(true);
+                    }
+                }
+            }
+        }
     }
 
     public void disableAllButtonsExcept(String vboxId) {

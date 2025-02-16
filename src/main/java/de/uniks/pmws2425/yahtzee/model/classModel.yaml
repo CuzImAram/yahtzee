@@ -8,7 +8,7 @@
   packageSrcFolder: 	"src/main/java/de/uniks/pmws2425/yahtzee/model"
 
 - lowerSection: 	org.fulib.classmodel.Clazz
-  attributes: 	lowerSection_three_of_a_kind 	lowerSection_four_of_a_kind 	lowerSection_full_house 	lowerSection_small_straight 	lowerSection_large_straight 	lowerSection_yahtzee 	lowerSection_chance
+  attributes: 	lowerSection_threeKind 	lowerSection_fourKind 	lowerSection_fullHouse 	lowerSection_smallStraight 	lowerSection_largeStraight 	lowerSection_yahtzee 	lowerSection_chance
   model: 	c
   modified: 	false
   name: 	LowerSection
@@ -24,7 +24,7 @@
   roles: 	player_lowerSection 	player_upperSection 	player_game
 
 - upperSection: 	org.fulib.classmodel.Clazz
-  attributes: 	upperSection_ones 	upperSection_twos 	upperSection_threes 	upperSection_fives 	upperSection_sixes 	upperSection_bonus
+  attributes: 	upperSection_ones 	upperSection_twos 	upperSection_threes 	upperSection_fours 	upperSection_fives 	upperSection_sixes 	upperSection_bonus
   model: 	c
   modified: 	false
   name: 	UpperSection
@@ -32,7 +32,7 @@
   roles: 	upperSection_player
 
 - game: 	org.fulib.classmodel.Clazz
-  attributes: 	game_name
+  attributes: 	game_name 	game_currentPlayer
   model: 	c
   modified: 	false
   name: 	Game
@@ -54,47 +54,47 @@
   qualifiedImplName: 	java.util.ArrayList
   simpleImplName: 	ArrayList
 
-- lowerSection_three_of_a_kind: 	org.fulib.classmodel.Attribute
+- lowerSection_threeKind: 	org.fulib.classmodel.Attribute
   clazz: 	lowerSection
-  id: 	LowerSection_three_of_a_kind
+  id: 	LowerSection_threeKind
   modified: 	false
-  name: 	three_of_a_kind
+  name: 	threeKind
   propertyStyle: 	Bean
   type: 	Integer
   typeSignature: 	Integer
 
-- lowerSection_four_of_a_kind: 	org.fulib.classmodel.Attribute
+- lowerSection_fourKind: 	org.fulib.classmodel.Attribute
   clazz: 	lowerSection
-  id: 	LowerSection_four_of_a_kind
+  id: 	LowerSection_fourKind
   modified: 	false
-  name: 	four_of_a_kind
+  name: 	fourKind
   propertyStyle: 	Bean
   type: 	Integer
   typeSignature: 	Integer
 
-- lowerSection_full_house: 	org.fulib.classmodel.Attribute
+- lowerSection_fullHouse: 	org.fulib.classmodel.Attribute
   clazz: 	lowerSection
-  id: 	LowerSection_full_house
+  id: 	LowerSection_fullHouse
   modified: 	false
-  name: 	full_house
+  name: 	fullHouse
   propertyStyle: 	Bean
   type: 	Integer
   typeSignature: 	Integer
 
-- lowerSection_small_straight: 	org.fulib.classmodel.Attribute
+- lowerSection_smallStraight: 	org.fulib.classmodel.Attribute
   clazz: 	lowerSection
-  id: 	LowerSection_small_straight
+  id: 	LowerSection_smallStraight
   modified: 	false
-  name: 	small_straight
+  name: 	smallStraight
   propertyStyle: 	Bean
   type: 	Integer
   typeSignature: 	Integer
 
-- lowerSection_large_straight: 	org.fulib.classmodel.Attribute
+- lowerSection_largeStraight: 	org.fulib.classmodel.Attribute
   clazz: 	lowerSection
-  id: 	LowerSection_large_straight
+  id: 	LowerSection_largeStraight
   modified: 	false
-  name: 	large_straight
+  name: 	largeStraight
   propertyStyle: 	Bean
   type: 	Integer
   typeSignature: 	Integer
@@ -229,6 +229,15 @@
   type: 	Integer
   typeSignature: 	Integer
 
+- upperSection_fours: 	org.fulib.classmodel.Attribute
+  clazz: 	upperSection
+  id: 	UpperSection_fours
+  modified: 	false
+  name: 	fours
+  propertyStyle: 	Bean
+  type: 	Integer
+  typeSignature: 	Integer
+
 - upperSection_fives: 	org.fulib.classmodel.Attribute
   clazz: 	upperSection
   id: 	UpperSection_fives
@@ -274,6 +283,15 @@
   propertyStyle: 	Bean
   type: 	String
   typeSignature: 	String
+
+- game_currentPlayer: 	org.fulib.classmodel.Attribute
+  clazz: 	game
+  id: 	Game_currentPlayer
+  modified: 	false
+  name: 	currentPlayer
+  propertyStyle: 	Bean
+  type: 	Player
+  typeSignature: 	Player
 
 - game_players: 	org.fulib.classmodel.AssocRole
   aggregation: 	false
