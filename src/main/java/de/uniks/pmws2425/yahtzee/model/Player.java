@@ -6,19 +6,19 @@ public class Player
 {
    public static final String PROPERTY_NAME = "name";
    public static final String PROPERTY_SCORE = "score";
-   public static final String PROPERTY_ROLL_COUNTER = "roll_counter";
    public static final String PROPERTY_YAHTZEE_BONUS = "yahtzee_bonus";
    public static final String PROPERTY_LOWER_SECTION = "lowerSection";
    public static final String PROPERTY_UPPER_SECTION = "upperSection";
    public static final String PROPERTY_GAME = "game";
+   public static final String PROPERTY_ROLL_COUNTER = "rollCounter";
    private String name;
    private int score;
-   private int roll_counter;
    private int yahtzee_bonus;
    private LowerSection lowerSection;
    private UpperSection upperSection;
    private Game game;
    protected PropertyChangeSupport listeners;
+   private int rollCounter;
 
    public String getName()
    {
@@ -53,24 +53,6 @@ public class Player
       final int oldValue = this.score;
       this.score = value;
       this.firePropertyChange(PROPERTY_SCORE, oldValue, value);
-      return this;
-   }
-
-   public int getRoll_counter()
-   {
-      return this.roll_counter;
-   }
-
-   public Player setRoll_counter(int value)
-   {
-      if (value == this.roll_counter)
-      {
-         return this;
-      }
-
-      final int oldValue = this.roll_counter;
-      this.roll_counter = value;
-      this.firePropertyChange(PROPERTY_ROLL_COUNTER, oldValue, value);
       return this;
    }
 
@@ -170,6 +152,24 @@ public class Player
          value.withPlayers(this);
       }
       this.firePropertyChange(PROPERTY_GAME, oldValue, value);
+      return this;
+   }
+
+   public int getRollCounter()
+   {
+      return this.rollCounter;
+   }
+
+   public Player setRollCounter(int value)
+   {
+      if (value == this.rollCounter)
+      {
+         return this;
+      }
+
+      final int oldValue = this.rollCounter;
+      this.rollCounter = value;
+      this.firePropertyChange(PROPERTY_ROLL_COUNTER, oldValue, value);
       return this;
    }
 

@@ -4,24 +4,25 @@ import de.uniks.pmws2425.yahtzee.model.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class GameService {
     Game game;
     List<Player> players = new ArrayList<>();
-    private static final long seed = System.currentTimeMillis();
+    private static long seed;
+    private static Random random;
 
     public void init(List<Player> players) {
         game = new Game().setName("Yahtzee");
+        seed = System.currentTimeMillis();
+        random = new Random(seed);
 
-        //connect dice to game
         for (int i = 0; i < 5; i++) {
             game.withDice(new Dice().setValue(i + 1));
         }
 
-        //connect players to game
         game.withPlayers(players);
 
-        //connect sections to players
         for (Player player : players) {
             player.setLowerSection(new LowerSection())
                     .setUpperSection(new UpperSection());
@@ -30,5 +31,20 @@ public class GameService {
 
     public Game getGame() {
         return game;
+    }
+
+    public void roll(Player player) {
+        for (Dice dice : game.getDice()) {
+            if (!dice.isHeld()) {
+                dice.setValue(random.nextInt(6) + 1);
+            }
+        }
+        player.setRollCounter(player.getRollCounter() + 1);
+    }
+
+    public void holdAllDice() {
+        for (Dice dice : game.getDice()) {
+            dice.setHeld(true);
+        }
     }
 }

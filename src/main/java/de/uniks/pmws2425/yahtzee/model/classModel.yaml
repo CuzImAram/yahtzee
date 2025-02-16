@@ -16,7 +16,7 @@
   roles: 	lowerSection_player
 
 - player: 	org.fulib.classmodel.Clazz
-  attributes: 	player_name 	player_score 	player_roll_counter 	player_yahtzee_bonus
+  attributes: 	player_name 	player_score 	player_rollCounter 	player_yahtzee_bonus
   model: 	c
   modified: 	false
   name: 	Player
@@ -145,11 +145,11 @@
   type: 	int
   typeSignature: 	int
 
-- player_roll_counter: 	org.fulib.classmodel.Attribute
+- player_rollCounter: 	org.fulib.classmodel.Attribute
   clazz: 	player
-  id: 	Player_roll_counter
+  id: 	Player_rollCounter
   modified: 	false
-  name: 	roll_counter
+  name: 	rollCounter
   propertyStyle: 	Bean
   type: 	int
   typeSignature: 	int

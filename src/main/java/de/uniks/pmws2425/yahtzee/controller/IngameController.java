@@ -3,18 +3,27 @@ package de.uniks.pmws2425.yahtzee.controller;
 import de.uniks.pmws2425.yahtzee.App;
 import de.uniks.pmws2425.yahtzee.Main;
 import de.uniks.pmws2425.yahtzee.controller.subcontroller.ScorecardPlayerSubController;
+import de.uniks.pmws2425.yahtzee.model.Dice;
 import de.uniks.pmws2425.yahtzee.model.Game;
+import de.uniks.pmws2425.yahtzee.model.Player;
 import de.uniks.pmws2425.yahtzee.service.GameService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+
+import static de.uniks.pmws2425.yahtzee.Constants.DICE_IMAGE_PATH;
+import static de.uniks.pmws2425.yahtzee.Constants.MAX_ROLLS;
 
 public class IngameController implements Controller {
     @FXML
@@ -25,6 +34,18 @@ public class IngameController implements Controller {
     public Button rollButton;
     @FXML
     public Button leaveButton;
+    @FXML
+    public ImageView die1;
+    @FXML
+    public ImageView die2;
+    @FXML
+    public ImageView die3;
+    @FXML
+    public ImageView die4;
+    @FXML
+    public ImageView die5;
+    private List<ImageView> diceImages = new ArrayList<>();
+    private boolean[] heldDice;
 
     private ScorecardPlayerSubController spsc;
     private List<Controller> subControllers = new ArrayList<>();
@@ -32,12 +53,14 @@ public class IngameController implements Controller {
     private App app;
     private GameService gameService;
     private Game game;
+    private Player currentPlayer;
     private Parent parent;
 
     public IngameController(App app, GameService gameService) {
         this.app = app;
         this.gameService = gameService;
         this.game = gameService.getGame();
+        this.currentPlayer = game.getPlayers().getFirst();
     }
 
     @Override
@@ -88,7 +111,9 @@ public class IngameController implements Controller {
     }
 
     private void startView() {
-        rollCountLabel.setText(game.getPlayers().getFirst() + " can throw the dice 3 times again");
+        rollCountLabel.setText(game.getPlayers().getFirst() + " can throw the dice " + MAX_ROLLS + " times again");
+        diceImages.addAll(List.of(die1, die2, die3, die4, die5));
+        heldDice = new boolean[diceImages.size()];
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -104,7 +129,80 @@ public class IngameController implements Controller {
 
     private void rollDiceButton() {
         rollButton.setOnAction(event -> {
+            int rollCounter = currentPlayer.getRollCounter();
+
+            if (rollCounter < MAX_ROLLS) {
+                gameService.roll(currentPlayer);
+            }
+
+            for (int i = 0; i < game.getDice().size(); i++) {
+                if (game.getDice().get(i).isHeld()) {
+                    heldDice[i] = true;
+                }
+            }
+
+            boolean allHeld = game.getDice().stream().allMatch(Dice::isHeld) || rollCounter == MAX_ROLLS - 1;
+
+            if (allHeld) {
+                rollButton.setDisable(true);
+                diceImages.forEach(iv -> iv.setDisable(true));
+                gameService.holdAllDice();
+            }
+
+            helpCounterText(currentPlayer, allHeld);
+
+            for (int i = 0; i < game.getDice().size(); i++) {
+                Dice dice = game.getDice().get(i);
+                int value = dice.getValue();
+                boolean held = dice.isHeld();
+                ImageView imageView = diceImages.get(i);
+                setDiceImage(imageView, value, held, rollCounter);
+            }
         });
+    }
+
+
+    @FXML
+    public void clickDice(MouseEvent mouseEvent) {
+        int rollCounter = currentPlayer.getRollCounter();
+        if (rollCounter == MAX_ROLLS || rollCounter == 0) {
+            return;
+        }
+
+        ImageView imageView = (ImageView) mouseEvent.getSource();
+        int index = diceImages.indexOf(imageView);
+        if (heldDice[index]) {
+            return;
+        }
+
+        Dice dice = game.getDice().get(index);
+        dice.setHeld(!dice.isHeld());
+        setDiceImage(imageView, dice.getValue(), dice.isHeld(), rollCounter);
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /// help                                                                                                         ///
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    private void setDiceImage(ImageView imageView, int value, boolean held, int rollCounter) {
+        if (rollCounter == MAX_ROLLS - 1) {
+            held = true;
+        }
+        String path = DICE_IMAGE_PATH + "die_" + (held ? "held_"  : "") + value + ".png";
+        imageView.setImage(new Image(Objects.requireNonNull(getClass().getResourceAsStream(path))));
+    }
+
+    private void helpCounterText(Player currentPlayer, boolean allHeld) {
+        String text;
+        int rollCounter = currentPlayer.getRollCounter();
+
+        if (rollCounter == MAX_ROLLS || allHeld) {
+            text = currentPlayer.getName() + " choose a category";
+        } else {
+            int diff = MAX_ROLLS - rollCounter;
+            text = currentPlayer + " can throw the dice " + diff + (diff == 1 ? " time" : " times") + " again";
+        }
+        rollCountLabel.setText(text);
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

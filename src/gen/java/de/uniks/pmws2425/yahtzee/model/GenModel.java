@@ -31,7 +31,7 @@ public class GenModel implements ClassModelDecorator {
     class Player {
         String name;
         int score;
-        int roll_counter;
+        int rollCounter;
         int yahtzee_bonus;
 
         @Link("players")

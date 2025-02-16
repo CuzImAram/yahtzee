@@ -477,32 +477,32 @@
          <children>
             <VBox alignment="CENTER" spacing="10.0">
                <children>
-                  <Label fx:id="rollCountLabel" prefWidth="150.0" text="Player can throw the dice x time(s) again" textAlignment="CENTER" wrapText="true">
+                  <Label fx:id="rollCountLabel" alignment="CENTER" prefWidth="150.0" text="Player can throw the dice x time(s) again" textAlignment="CENTER" wrapText="true">
                      <padding>
                         <Insets bottom="5.0" />
                      </padding>
                   </Label>
-                  <ImageView fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="die1" fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#clickDice">
                      <image>
                         <Image url="@../dice/die_1.png" />
                      </image>
                   </ImageView>
-                  <ImageView fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="die2" fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#clickDice">
                      <image>
                         <Image url="@../dice/die_2.png" />
                      </image>
                   </ImageView>
-                  <ImageView fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="die3" fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#clickDice">
                      <image>
                         <Image url="@../dice/die_3.png" />
                      </image>
                   </ImageView>
-                  <ImageView fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="die4" fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#clickDice">
                      <image>
                         <Image url="@../dice/die_4.png" />
                      </image>
                   </ImageView>
-                  <ImageView fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="die5" fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#clickDice">
                      <image>
                         <Image url="@../dice/die_5.png" />
                      </image>
