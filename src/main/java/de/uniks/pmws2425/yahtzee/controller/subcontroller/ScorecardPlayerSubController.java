@@ -15,6 +15,7 @@ import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Objects;
 
 import static de.uniks.pmws2425.yahtzee.Constants.YAHTZEE_BONUS_POINTS;
 
@@ -47,10 +48,14 @@ public class ScorecardPlayerSubController implements Controller {
     private Game game;
     private Parent parent;
 
+    private boolean gameEnded;
+    Player lastPlayer;
+
     public ScorecardPlayerSubController(GameService gameService, int i, Game game) {
         this.gameService = gameService;
         this.game = game;
         this.players = game.getPlayers();
+        this.lastPlayer = players.getLast();
         this.playerIndex = i;
     }
 
@@ -137,7 +142,8 @@ public class ScorecardPlayerSubController implements Controller {
 
     private void viewYahtzeeBonusAndGrandTotal() {
         grandTotal.setText(String.valueOf(game.getCurrentPlayer().getScore()));
-        if (game.getCurrentPlayer().getYahtzee_bonus() > 0) {
+
+        if (game.getCurrentPlayer().getYahtzee_bonus() > 0 || Objects.equals(game.getCurrentPlayer().getLowerSection().getYahtzee(), 0)) {
             yahtzeeBonus.setText(String.valueOf(game.getCurrentPlayer().getYahtzee_bonus() * YAHTZEE_BONUS_POINTS));
         }
     }
@@ -155,6 +161,12 @@ public class ScorecardPlayerSubController implements Controller {
         int score = gameService.enterScore(index, game.getCurrentPlayer());
 
         updateViewAfterClick(index, score, button);
+
+        gameEnded = gameService.isSectionFull(game.getCurrentPlayer());
+
+        if(gameEnded && Objects.equals(lastPlayer,game.getCurrentPlayer())) {
+            System.out.println("Game ended");
+        }
 
         gameService.nextPlayer();
     }

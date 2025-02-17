@@ -2,6 +2,7 @@ package de.uniks.pmws2425.yahtzee.service;
 
 import de.uniks.pmws2425.yahtzee.model.*;
 
+import java.lang.reflect.Method;
 import java.util.*;
 
 import static de.uniks.pmws2425.yahtzee.Bord.getNameByValue;
@@ -325,6 +326,30 @@ public class GameService {
     public void nextPlayer() {
         game.setCurrentPlayer(game.getCurrentPlayer().getNext());
     }
+
+    public boolean isSectionFull(Player player) {
+        return isUpperSectionFull(player.getUpperSection()) && isLowerSectionFull(player.getLowerSection());
+    }
+
+    private boolean isUpperSectionFull(UpperSection upperSection) {
+        return upperSection.getOnes() != null &&
+                upperSection.getTwos() != null &&
+                upperSection.getThrees() != null &&
+                upperSection.getFours() != null &&
+                upperSection.getFives() != null &&
+                upperSection.getSixes() != null;
+    }
+
+    private boolean isLowerSectionFull(LowerSection lowerSection) {
+        return lowerSection.getThreeKind() != null &&
+                lowerSection.getFourKind() != null &&
+                lowerSection.getFullHouse() != null &&
+                lowerSection.getSmallStraight() != null &&
+                lowerSection.getLargeStraight() != null &&
+                lowerSection.getYahtzee() != null &&
+                lowerSection.getChance() != null;
+    }
+
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// Getter                                                                                                       ///
