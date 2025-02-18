@@ -1,7 +1,10 @@
 package de.uniks.pmws2425.yahtzee.controller.subcontroller;
 
+import de.uniks.pmws2425.yahtzee.App;
 import de.uniks.pmws2425.yahtzee.Main;
 import de.uniks.pmws2425.yahtzee.controller.Controller;
+import de.uniks.pmws2425.yahtzee.controller.IngameController;
+import de.uniks.pmws2425.yahtzee.controller.ResultController;
 import de.uniks.pmws2425.yahtzee.model.Game;
 import de.uniks.pmws2425.yahtzee.model.Player;
 import de.uniks.pmws2425.yahtzee.service.GameService;
@@ -47,16 +50,18 @@ public class ScorecardPlayerSubController implements Controller {
     private int playerIndex;
     private Game game;
     private Parent parent;
+    private App app;
+    private IngameController ingameController;
 
     private boolean gameEnded;
-    Player lastPlayer;
 
-    public ScorecardPlayerSubController(GameService gameService, int i, Game game) {
+    public ScorecardPlayerSubController(App app, GameService gameService, int i, IngameController ingameController) {
+        this.app = app;
         this.gameService = gameService;
-        this.game = game;
+        this.game = gameService.getGame();
         this.players = game.getPlayers();
-        this.lastPlayer = players.getLast();
         this.playerIndex = i;
+        this.ingameController = ingameController;
     }
 
     @Override
@@ -119,6 +124,8 @@ public class ScorecardPlayerSubController implements Controller {
         if (bonus != null) {
             bonusUp.setText(String.valueOf(bonus));
             totalUpSecInt += bonus;
+        } else if (upperIsFull()) {
+            bonusUp.setText("0");
         }
         totalUpSec.setText(String.valueOf(totalUpSecInt));
         totalUpSecLow.setText(String.valueOf(totalUpSecInt));
@@ -164,13 +171,12 @@ public class ScorecardPlayerSubController implements Controller {
 
         gameEnded = gameService.isSectionFull(game.getCurrentPlayer());
 
-        if(gameEnded && Objects.equals(lastPlayer,game.getCurrentPlayer())) {
-            System.out.println("Game ended");
+        if(gameEnded && Objects.equals(players.getLast(),game.getCurrentPlayer())) {
+            notifyGameEnded();
         }
 
         gameService.nextPlayer();
     }
-
 
     @FXML
     public void handleMouseEnter(MouseEvent mouseEvent) {
@@ -189,6 +195,21 @@ public class ScorecardPlayerSubController implements Controller {
         if (!button.isDisabled()) {
             button.setText("");
         }
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /// help                                                                                                         ///
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    private boolean upperIsFull() {
+        Player player = game.getCurrentPlayer();
+        return player.getUpperSection().getOnes() != null && player.getUpperSection().getTwos() != null &&
+                player.getUpperSection().getThrees() != null && player.getUpperSection().getFours() != null &&
+                player.getUpperSection().getFives() != null && player.getUpperSection().getSixes() != null;
+    }
+
+    private void notifyGameEnded() {
+        ingameController.onGameEnd();
     }
 
 

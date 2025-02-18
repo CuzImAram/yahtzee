@@ -123,7 +123,7 @@ public class GameService {
         }
     }
 
-    public int calcBonusUp(Player player) {
+    private int calcBonusUp(Player player) {
         int sum = 0;
         UpperSection upperSection = player.getUpperSection();
         sum += upperSection.getOnes() != null ? upperSection.getOnes() : 0;
@@ -350,6 +350,15 @@ public class GameService {
                 lowerSection.getChance() != null;
     }
 
+    public Player findWinner() {
+        Player winner = game.getPlayers().getFirst();
+        for (Player player : game.getPlayers()) {
+            if (player.getScore() > winner.getScore()) {
+                winner = player;
+            }
+        }
+        return winner;
+    }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// Getter                                                                                                       ///

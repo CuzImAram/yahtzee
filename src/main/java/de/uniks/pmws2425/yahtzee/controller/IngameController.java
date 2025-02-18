@@ -119,7 +119,7 @@ public class IngameController implements Controller {
 
     private void createPlayerInputFields() throws IOException {
         for (int i = 0; i < gameService.getGame().getPlayers().size(); i++) {
-            spsc = new ScorecardPlayerSubController(gameService, i, game);
+            spsc = new ScorecardPlayerSubController(app, gameService, i, this);
             spsc.init();
             Parent render = spsc.render();
             playerInputFields.getChildren().add(render);
@@ -210,7 +210,6 @@ public class IngameController implements Controller {
         });
     }
 
-
     @FXML
     public void clickDice(MouseEvent mouseEvent) {
         int rollCounter = currentPlayer.getRollCounter();
@@ -278,6 +277,10 @@ public class IngameController implements Controller {
                 }
             }
         }
+    }
+
+    public void onGameEnd() {
+        app.show(new ResultController(app, gameService, subControllers));
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
