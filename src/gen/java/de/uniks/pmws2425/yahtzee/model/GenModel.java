@@ -20,7 +20,7 @@ public class GenModel implements ClassModelDecorator {
 
     class Game {
         String name;
-        Player currentPlayer;
+        Player currentPlayer; //added after task 1: currentPlayer needed for round management
 
         @Link("game")
         List<Player> players;
@@ -34,7 +34,7 @@ public class GenModel implements ClassModelDecorator {
         int score;
         int rollCounter;
         int yahtzee_bonus;
-        Player next;
+        Player next; //added after task 1: next needed for round management
 
         @Link("players")
         Game game;
