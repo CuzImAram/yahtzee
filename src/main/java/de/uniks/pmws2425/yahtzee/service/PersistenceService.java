@@ -86,8 +86,8 @@ public class PersistenceService {
 
     public void deletePlayer(Player player) {
         try {
-            String heroFileName = player.getName() + ".json";
-            File file = new File(DATA_FOLDER, heroFileName);
+            String playerFileName = player.getName() + ".json";
+            File file = new File(DATA_FOLDER, playerFileName);
             if(file.exists()) {
                 file.delete();
             }
@@ -96,10 +96,10 @@ public class PersistenceService {
         }
     }
 
-    public void copyPlayerFile(String originalHeroName) {
+    public void copyPlayerFile(String originalplayerName) {
         try {
-            String originalFileName = originalHeroName + ".json";
-            String copiedFileName = originalHeroName + "_copy.json";
+            String originalFileName = originalplayerName + ".json";
+            String copiedFileName = originalplayerName + "_copy.json";
 
             File originalFile = new File(DATA_FOLDER, originalFileName);
             File copiedFile = new File(DATA_FOLDER, copiedFileName);
@@ -134,20 +134,33 @@ public class PersistenceService {
         }
     }
 
-    public List<Player> loadPlayers() {
-        List<Player> allPlayers = new ArrayList<>();
+    public List<Map<String, Object>> loadPlayerSummaries() {
+        List<Map<String, Object>> summaries = new ArrayList<>();
         File folder = new File(DATA_FOLDER);
         File[] files = folder.listFiles();
         if (files != null) {
             for (File file : files) {
                 try {
-                    Player hero = objectMapper.readValue(file, Player.class);
-                    allPlayers.add(hero);
+                    JsonNode jsonNode = objectMapper.readTree(file);
+                    JsonNode dataNode = jsonNode;
+                    if (jsonNode.isArray() && jsonNode.size() >= 2) {
+                        dataNode = jsonNode.get(1);
+                    }
+                    String name = dataNode.has("name") ? dataNode.get("name").asText() : "Unbekannt";
+                    int score = dataNode.has("score") ? dataNode.get("score").asInt() : 0;
+                    int wins = dataNode.has("wins") ? dataNode.get("wins").asInt() : 0;
+
+                    Map<String, Object> summary = new HashMap<>();
+                    summary.put("player", name);
+                    summary.put("score", score);
+                    summary.put("wins", wins);
+                    summaries.add(summary);
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
             }
         }
-        return allPlayers;
+        return summaries;
     }
+
 }

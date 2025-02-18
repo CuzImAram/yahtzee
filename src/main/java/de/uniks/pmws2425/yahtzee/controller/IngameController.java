@@ -128,7 +128,7 @@ public class IngameController implements Controller {
     }
 
     private void startView() {
-        rollCountLabel.setText(game.getPlayers().getFirst() + " can throw the dice " + MAX_ROLLS + " times again");
+        rollCountLabel.setText(game.getPlayers().getFirst() + " can throw the dice " + MAX_ROLLS + " times");
         diceImages.addAll(List.of(die1, die2, die3, die4, die5));
         heldDice = new boolean[diceImages.size()];
         bonusThrLabel.setText("if total ≥ " + BONUS_THRESHOLD);

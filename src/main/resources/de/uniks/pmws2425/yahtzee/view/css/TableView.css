@@ -1,0 +1,69 @@
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(29, 13, 202, 0.1), 10, 0, 0, 3);
+    -fx-padding: 10px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #BBDEFB;
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-padding: 8px 10px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-alignment: CENTER;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #2a1f62;
+    -fx-padding: 0;
+}
+
+.table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #F0F0F0;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #FAFAFA;
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: #E3F2FD;
+    -fx-text-fill: #000000;
+}
+
+.table-row-cell:empty {
+    -fx-background-color: transparent;
+}
+
+.table-cell {
+    -fx-padding: 8px 12px;
+    -fx-font-size: 13px;
+    -fx-text-fill: #555555;
+}
+
+.table-cell:filled:selected {
+    -fx-text-fill: #000000;
+}
+
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #BBDEFB;
+    -fx-background-radius: 5px;
+    -fx-effect: dropshadow(gaussian, rgba(29, 13, 202, 0.1), 10, 0, 0, 3);
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #AAD4FA;
+}

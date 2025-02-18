@@ -5,11 +5,17 @@ import de.uniks.pmws2425.yahtzee.Main;
 import de.uniks.pmws2425.yahtzee.model.Player;
 import de.uniks.pmws2425.yahtzee.service.GameService;
 import de.uniks.pmws2425.yahtzee.service.PersistenceService;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
@@ -36,6 +42,8 @@ public class SetupController implements Controller {
     public TextField player4Field;
     @FXML
     public Button startButton;
+    @FXML
+    public TableView tableView;
 
     private App app;
     private GameService gameService;
@@ -70,6 +78,7 @@ public class SetupController implements Controller {
         startView();
         numPlayersButtons();
         startGameButton();
+        updateTableView();
 
         return parent;
     }
@@ -104,6 +113,36 @@ public class SetupController implements Controller {
         if (numPlayers < 3) {
             player3Field.clear();
         }
+    }
+
+    private void updateTableView() {
+        List<Map<String, Object>> summaries = persistenceService.loadPlayerSummaries();
+        ObservableList<Map<String, Object>> data = FXCollections.observableArrayList(summaries);
+        tableView.setItems(data);
+
+        TableColumn<Map<String, Object>, String> playerColumn = (TableColumn<Map<String, Object>, String>) tableView.getColumns().get(0);
+        TableColumn<Map<String, Object>, Integer> scoreColumn = (TableColumn<Map<String, Object>, Integer>) tableView.getColumns().get(1);
+        TableColumn<Map<String, Object>, Integer> winsColumn = (TableColumn<Map<String, Object>, Integer>) tableView.getColumns().get(2);
+
+        playerColumn.setCellValueFactory(cellData -> {
+            Object val = cellData.getValue().get("player");
+            return new SimpleStringProperty(val != null ? val.toString() : "");
+        });
+
+        scoreColumn.setCellValueFactory(cellData -> {
+            Object val = cellData.getValue().get("score");
+            int score = val instanceof Integer ? (Integer) val : 0;
+            return new SimpleIntegerProperty(score).asObject();
+        });
+
+        winsColumn.setCellValueFactory(cellData -> {
+            Object val = cellData.getValue().get("wins");
+            int wins = val instanceof Integer ? (Integer) val : 0;
+            return new SimpleIntegerProperty(wins).asObject();
+        });
+
+        tableView.getSortOrder().addAll(winsColumn, scoreColumn, playerColumn);
+        tableView.sort();
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
