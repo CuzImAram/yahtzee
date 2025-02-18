@@ -33,12 +33,16 @@
          </children>
       </VBox>
       <TableView fx:id="tableView" stylesheets="@css/TableView.css">
-        <columns>
-          <TableColumn prefWidth="75.0" text="Player" />
-          <TableColumn prefWidth="75.0" sortType="DESCENDING" text="Score" />
+         <columns>
+            <TableColumn prefWidth="75.0" text="Player" />
+            <TableColumn prefWidth="75.0" sortType="DESCENDING" text="Score" />
             <TableColumn prefWidth="75.0" sortType="DESCENDING" text="Wins" />
-        </columns>
+         </columns>
+         <placeholder>
+            <Label text="No players saved" />
+         </placeholder>
       </TableView>
+
    </children>
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
