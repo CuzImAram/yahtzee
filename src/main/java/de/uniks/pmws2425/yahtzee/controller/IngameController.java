@@ -56,7 +56,6 @@ public class IngameController implements Controller {
     private ScorecardPlayerSubController spsc;
     private List<Controller> subControllers = new ArrayList<>();
 
-    private Map<PropertyChangeListener, Game> gameListenerMap = new HashMap<>();
     private PropertyChangeListener currentPlayerNextListener;
 
     private App app;
@@ -103,13 +102,9 @@ public class IngameController implements Controller {
 
     @Override
     public void destroy() {
-        gameListenerMap.forEach((propertyChangeListener, game) -> {
-            game.listeners().removePropertyChangeListener(propertyChangeListener);
-        });
+        game.listeners().removePropertyChangeListener(Game.PROPERTY_CURRENT_PLAYER, currentPlayerNextListener);
 
         subControllers.forEach(Controller::destroy);
-
-        gameListenerMap.clear();
         subControllers.clear();
     }
 
@@ -142,7 +137,6 @@ public class IngameController implements Controller {
     private void ingameListener() {
         currentPlayerNextListener = this::currentPlayerNextListener;
         game.listeners().addPropertyChangeListener(Game.PROPERTY_CURRENT_PLAYER, currentPlayerNextListener);
-        gameListenerMap.put(currentPlayerNextListener, game);
     }
 
     private void currentPlayerNextListener(PropertyChangeEvent propertyChangeEvent) {
