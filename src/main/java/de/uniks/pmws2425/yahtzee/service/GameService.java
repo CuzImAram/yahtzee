@@ -351,14 +351,28 @@ public class GameService {
     }
 
     public Player findWinner() {
+        if (game.getPlayers().isEmpty()) {
+            return null;
+        }
+
         Player winner = game.getPlayers().getFirst();
         for (Player player : game.getPlayers()) {
             if (player.getScore() > winner.getScore()) {
                 winner = player;
             }
         }
-        return winner;
+
+        int highestScore = winner.getScore();
+        int count = 0;
+        for (Player player : game.getPlayers()) {
+            if (player.getScore() == highestScore) {
+                count++;
+            }
+        }
+
+        return count > 1 ? null : winner;
     }
+
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// Getter                                                                                                       ///

@@ -1,4 +1,6 @@
 package de.uniks.pmws2425.yahtzee.model;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import java.util.Objects;
 import java.beans.PropertyChangeSupport;
 
@@ -14,12 +16,18 @@ public class Player
    public static final String PROPERTY_NEXT = "next";
    private String name;
    private int score;
+   @JsonIgnore
    private int yahtzee_bonus;
+   @JsonIgnore
    private LowerSection lowerSection;
+   @JsonIgnore
    private UpperSection upperSection;
+   @JsonIgnore
    private Game game;
    protected PropertyChangeSupport listeners;
+   @JsonIgnore
    private int rollCounter;
+   @JsonIgnore
    private Player next;
 
    public String getName()

@@ -4,6 +4,7 @@ import de.uniks.pmws2425.yahtzee.App;
 import de.uniks.pmws2425.yahtzee.Main;
 import de.uniks.pmws2425.yahtzee.model.Player;
 import de.uniks.pmws2425.yahtzee.service.GameService;
+import de.uniks.pmws2425.yahtzee.service.PersistenceService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -36,8 +37,9 @@ public class SetupController implements Controller {
     @FXML
     public Button startButton;
 
-    App app;
-    GameService gameService;
+    private App app;
+    private GameService gameService;
+    private PersistenceService persistenceService = new PersistenceService();
     private Parent parent;
     private int numPlayers = 2;
 

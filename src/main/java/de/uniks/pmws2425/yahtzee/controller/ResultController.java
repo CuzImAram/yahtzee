@@ -3,23 +3,17 @@ package de.uniks.pmws2425.yahtzee.controller;
 import de.uniks.pmws2425.yahtzee.App;
 import de.uniks.pmws2425.yahtzee.Main;
 import de.uniks.pmws2425.yahtzee.controller.subcontroller.ScorecardPlayerSubController;
-import de.uniks.pmws2425.yahtzee.model.Game;
-import de.uniks.pmws2425.yahtzee.model.LowerSection;
 import de.uniks.pmws2425.yahtzee.model.Player;
-import de.uniks.pmws2425.yahtzee.model.UpperSection;
 import de.uniks.pmws2425.yahtzee.service.GameService;
+import de.uniks.pmws2425.yahtzee.service.PersistenceService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
-
-import static de.uniks.pmws2425.yahtzee.Constants.YAHTZEE_BONUS_POINTS;
 
 public class ResultController implements Controller {
 
@@ -31,6 +25,7 @@ public class ResultController implements Controller {
     private App app;
     private Parent parent;
     private GameService gameService;
+    private PersistenceService persistenceService = new PersistenceService();
     private List<Controller> subControllers;
 
     public ResultController(App app, GameService gameService, List<Controller> subControllers) {
@@ -59,7 +54,7 @@ public class ResultController implements Controller {
     @Override
     public Parent render() throws IOException {
        createPlayerFields();
-        updateWinner();
+        updateAndSaveWinner();
 
         backToStartButton();
         return parent;
@@ -86,10 +81,10 @@ public class ResultController implements Controller {
         }
     }
 
-    private void updateWinner() {
+    private void updateAndSaveWinner() {
         Player winner = gameService.findWinner();
         for (Controller cntr : subControllers) {
-            if (cntr instanceof ScorecardPlayerSubController) {
+            if (cntr instanceof ScorecardPlayerSubController && winner != null) {
                 ScorecardPlayerSubController spsc = (ScorecardPlayerSubController) cntr;
                 if (spsc.playerNameLabel.getText().equals(winner.getName())) {
                     spsc.grandTotal.setStyle("-fx-background-color: #B6E388;");
@@ -98,6 +93,7 @@ public class ResultController implements Controller {
                 }
             }
         }
+        persistenceService.savePlayers(gameService.getGame().getPlayers(), winner);
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
