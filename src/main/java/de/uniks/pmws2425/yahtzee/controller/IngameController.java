@@ -7,13 +7,13 @@ import de.uniks.pmws2425.yahtzee.model.Dice;
 import de.uniks.pmws2425.yahtzee.model.Game;
 import de.uniks.pmws2425.yahtzee.model.Player;
 import de.uniks.pmws2425.yahtzee.service.GameService;
+import de.uniks.pmws2425.yahtzee.service.RessourceService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
@@ -236,8 +236,8 @@ public class IngameController implements Controller {
         if (rollCounter == MAX_ROLLS - 1) {
             held = true;
         }
-        String path = DICE_IMAGE_PATH + "die_" + (held ? "held_"  : "") + value + ".png";
-        imageView.setImage(new Image(Objects.requireNonNull(getClass().getResourceAsStream(path))));
+        String die ="die_" + (held ? "held_"  : "") + value;
+        imageView.setImage(RessourceService.loadDie(die));
     }
 
     private void helpCounterText(Player currentPlayer, boolean allHeld) {

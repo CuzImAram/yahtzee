@@ -2,10 +2,9 @@ package de.uniks.pmws2425.yahtzee.service;
 
 import de.uniks.pmws2425.yahtzee.model.*;
 
-import java.lang.reflect.Method;
 import java.util.*;
 
-import static de.uniks.pmws2425.yahtzee.Bord.getNameByValue;
+import static de.uniks.pmws2425.yahtzee.Board.getNameByValue;
 import static de.uniks.pmws2425.yahtzee.Constants.*;
 
 public class GameService {

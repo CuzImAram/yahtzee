@@ -1,6 +1,6 @@
 package de.uniks.pmws2425.yahtzee;
 
-public enum Bord {
+public enum Board {
     TOTALUP(7, "totalUp"),
     BONUSUP(8, "bonusUp"),
     TOTALWHOLEUP(9, "totalWholeUp"),
@@ -19,7 +19,7 @@ public enum Bord {
     private final int value;
     private final String name;
 
-    Bord(int value, String name) {
+    Board(int value, String name) {
         this.value = value;
         this.name = name;
     }
@@ -33,7 +33,7 @@ public enum Bord {
     }
 
     public static String getNameByValue(int value) {
-        for (Bord bord : Bord.values()) {
+        for (Board bord : Board.values()) {
             if (bord.getValue() == value) {
                 return bord.getName();
             }

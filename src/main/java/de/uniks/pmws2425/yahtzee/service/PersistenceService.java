@@ -13,11 +13,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static de.uniks.pmws2425.yahtzee.Constants.DATA_FOLDER;
 
 public class PersistenceService {
     private final ObjectMapper objectMapper = new ObjectMapper();
-
+    public static final String DATA_FOLDER = "dataScoreboard";
 
     public PersistenceService() {
         objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
