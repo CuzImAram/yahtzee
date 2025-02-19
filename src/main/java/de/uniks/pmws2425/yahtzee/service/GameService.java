@@ -94,6 +94,8 @@ public class GameService {
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /// Section ENTER                                                                                               ///
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     private int enterUpperSection(int index, int score, Player player) {
         UpperSection upperSection = player.getUpperSection();
@@ -122,23 +124,8 @@ public class GameService {
         }
     }
 
-    private int calcBonusUp(Player player) {
-        int sum = 0;
-        UpperSection upperSection = player.getUpperSection();
-        sum += upperSection.getOnes() != null ? upperSection.getOnes() : 0;
-        sum += upperSection.getTwos() != null ? upperSection.getTwos() : 0;
-        sum += upperSection.getThrees() != null ? upperSection.getThrees() : 0;
-        sum += upperSection.getFours() != null ? upperSection.getFours() : 0;
-        sum += upperSection.getFives() != null ? upperSection.getFives() : 0;
-        sum += upperSection.getSixes() != null ? upperSection.getSixes() : 0;
-
-        if (sum >= BONUS_THRESHOLD) {
-            upperSection.setBonus(BONUS_POINTS);
-            return BONUS_POINTS;
-        }
-        return 0;
-    }
-
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /// Section CALC                                                                                                 ///
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     private int calcUpperSection(int index, List<Dice> dice) {
@@ -176,6 +163,25 @@ public class GameService {
         };
     }
 
+    private int calcBonusUp(Player player) {
+        int sum = 0;
+        UpperSection upperSection = player.getUpperSection();
+        sum += upperSection.getOnes() != null ? upperSection.getOnes() : 0;
+        sum += upperSection.getTwos() != null ? upperSection.getTwos() : 0;
+        sum += upperSection.getThrees() != null ? upperSection.getThrees() : 0;
+        sum += upperSection.getFours() != null ? upperSection.getFours() : 0;
+        sum += upperSection.getFives() != null ? upperSection.getFives() : 0;
+        sum += upperSection.getSixes() != null ? upperSection.getSixes() : 0;
+
+        if (sum >= BONUS_THRESHOLD) {
+            upperSection.setBonus(BONUS_POINTS);
+            return BONUS_POINTS;
+        }
+        return 0;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /// SECTION YAHTZEE                                                                                              ///
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     private boolean checkYahtzeeConditionDice(List<Dice> dice) {
@@ -203,6 +209,9 @@ public class GameService {
         };
     }
 
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /// SECTION CALC SINGLE                                                                                          ///
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     private int calcThreeOfAKind(List<Dice> dice) {
         Map<Integer, Integer> counts = countDiceValues(dice);
@@ -379,8 +388,6 @@ public class GameService {
 
         return winners;
     }
-
-
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// Getter                                                                                                       ///

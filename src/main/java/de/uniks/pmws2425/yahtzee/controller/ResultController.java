@@ -16,16 +16,21 @@ import java.io.IOException;
 import java.util.List;
 
 public class ResultController implements Controller {
-
+    // FXML
     @FXML
     public HBox playerFields;
     @FXML
     public Button backToStartButton;
 
+    // App
     private App app;
     private Parent parent;
+
+    // Services
     private GameService gameService;
     private PersistenceService persistenceService = new PersistenceService();
+
+    // Subcontroller
     private List<Controller> subControllers;
 
     public ResultController(App app, GameService gameService, List<Controller> subControllers) {

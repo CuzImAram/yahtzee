@@ -22,7 +22,6 @@ import java.util.Objects;
 import static de.uniks.pmws2425.yahtzee.Constants.YAHTZEE_BONUS_POINTS;
 
 public class ScorecardPlayerSubController implements Controller {
-
     // FXML
     @FXML
     public Label playerNameLabel;
@@ -43,16 +42,22 @@ public class ScorecardPlayerSubController implements Controller {
     @FXML
     public Label grandTotal;
 
+    // App
+    private App app;
+    private Parent parent;
 
+    // Services
     private GameService gameService;
+
+    // help
+    private Game game;
     private List<Player> players;
     private int playerIndex;
-    private Game game;
-    private Parent parent;
-    private App app;
+    private boolean gameEnded;
+
+    // Controller
     private IngameController ingameController;
 
-    private boolean gameEnded;
 
     public ScorecardPlayerSubController(App app, GameService gameService, int i, IngameController ingameController) {
         this.app = app;
@@ -210,7 +215,6 @@ public class ScorecardPlayerSubController implements Controller {
     private void notifyGameEnded() {
         ingameController.onGameEnd();
     }
-
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ///                                                                                                              ///

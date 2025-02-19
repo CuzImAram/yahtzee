@@ -27,6 +27,7 @@ import java.util.*;
 import static de.uniks.pmws2425.yahtzee.Constants.*;
 
 public class IngameController implements Controller {
+    // FXML
     @FXML
     public HBox playerInputFields;
     @FXML
@@ -50,19 +51,26 @@ public class IngameController implements Controller {
     @FXML
     public Label bonusPtsLabel;
 
-    private List<ImageView> diceImages = new ArrayList<>();
-    private boolean[] heldDice;
+    // App
+    private App app;
+    private Parent parent;
 
+    // Services
+    private GameService gameService;
+    private Game game;
+
+    // help
+    private Player currentPlayer;
+    private boolean[] heldDice;
+    private List<ImageView> diceImages = new ArrayList<>();
+
+    // SubController
     private ScorecardPlayerSubController spsc;
     private List<Controller> subControllers = new ArrayList<>();
 
+    // Listener
     private PropertyChangeListener currentPlayerNextListener;
 
-    private App app;
-    private GameService gameService;
-    private Game game;
-    private Player currentPlayer;
-    private Parent parent;
 
     public IngameController(App app, GameService gameService) {
         this.app = app;
@@ -297,4 +305,8 @@ public class IngameController implements Controller {
         app.show(new ResultController(app, gameService, subControllers));
         destroy();
     }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ///                                                                                                              ///
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 }

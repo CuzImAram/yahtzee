@@ -45,10 +45,15 @@ public class SetupController implements Controller {
     @FXML
     public TableView tableView;
 
+    // App
     private App app;
+    private Parent parent;
+
+    // Services
     private GameService gameService;
     private PersistenceService persistenceService = new PersistenceService();
-    private Parent parent;
+
+    // help
     private int numPlayers = 2;
 
     public SetupController(App app, GameService gameService) {
@@ -128,10 +133,14 @@ public class SetupController implements Controller {
         TableColumn<Player, Integer> winsColumn = (TableColumn<Player, Integer>) tableView.getColumns().get(2);
         TableColumn<Player, Integer> lossesColumn = (TableColumn<Player, Integer>) tableView.getColumns().get(3);
 
-        playerColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getName()));
-        highscoreColumn.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().getScore()).asObject());
-        winsColumn.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().getWins()).asObject());
-        lossesColumn.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().getLosses()).asObject());
+        playerColumn.setCellValueFactory(cellData
+                -> new SimpleStringProperty(cellData.getValue().getName()));
+        highscoreColumn.setCellValueFactory(cellData
+                -> new SimpleIntegerProperty(cellData.getValue().getScore()).asObject());
+        winsColumn.setCellValueFactory(cellData
+                -> new SimpleIntegerProperty(cellData.getValue().getWins()).asObject());
+        lossesColumn.setCellValueFactory(cellData
+                -> new SimpleIntegerProperty(cellData.getValue().getLosses()).asObject());
 
         tableView.getSortOrder().addAll(winsColumn, highscoreColumn, lossesColumn, playerColumn);
         tableView.sort();
@@ -227,7 +236,7 @@ public class SetupController implements Controller {
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    ///  CSS                                                                                                         ///
+    /// CSS                                                                                                          ///
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     private void selectNumberButton(Button selected) {
