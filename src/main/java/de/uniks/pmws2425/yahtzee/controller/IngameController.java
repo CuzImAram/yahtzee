@@ -106,6 +106,12 @@ public class IngameController implements Controller {
 
         subControllers.forEach(Controller::destroy);
         subControllers.clear();
+
+        app = null;
+        gameService = null;
+        game = null;
+        currentPlayer = null;
+        parent = null;
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -35,6 +35,8 @@ public class GenModel implements ClassModelDecorator {
         int rollCounter;
         int yahtzee_bonus;
         Player next; //added after task 1: next needed for round management
+        int wins; //added after task 1: wins needed 2.5
+        int losses; //added after task 1: losses needed 2.5
 
         @Link("players")
         Game game;

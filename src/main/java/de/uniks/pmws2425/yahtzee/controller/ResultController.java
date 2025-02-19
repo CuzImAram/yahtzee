@@ -64,6 +64,11 @@ public class ResultController implements Controller {
     public void destroy() {
         subControllers.forEach(Controller::destroy);
         subControllers.clear();
+
+        app = null;
+        gameService = null;
+        persistenceService = null;
+        parent = null;
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

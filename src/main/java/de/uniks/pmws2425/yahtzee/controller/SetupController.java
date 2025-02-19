@@ -85,7 +85,10 @@ public class SetupController implements Controller {
 
     @Override
     public void destroy() {
-
+        app = null;
+        gameService = null;
+        persistenceService = null;
+        parent = null;
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

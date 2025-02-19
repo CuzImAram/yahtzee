@@ -89,8 +89,13 @@ public class ScorecardPlayerSubController implements Controller {
 
     @Override
     public void destroy() {
-
-    }
+        app = null;
+        gameService = null;
+        parent = null;
+        ingameController = null;
+        game = null;
+        players = null;
+        }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// View                                                                                                         ///

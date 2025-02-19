@@ -14,6 +14,8 @@ public class Player
    public static final String PROPERTY_GAME = "game";
    public static final String PROPERTY_ROLL_COUNTER = "rollCounter";
    public static final String PROPERTY_NEXT = "next";
+   public static final String PROPERTY_WINS = "wins";
+   public static final String PROPERTY_LOSSES = "losses";
    private String name;
    private int score;
    @JsonIgnore
@@ -29,6 +31,8 @@ public class Player
    private int rollCounter;
    @JsonIgnore
    private Player next;
+   private int wins;
+   private int losses;
 
    public String getName()
    {
@@ -198,6 +202,42 @@ public class Player
       final Player oldValue = this.next;
       this.next = value;
       this.firePropertyChange(PROPERTY_NEXT, oldValue, value);
+      return this;
+   }
+
+   public int getWins()
+   {
+      return this.wins;
+   }
+
+   public Player setWins(int value)
+   {
+      if (value == this.wins)
+      {
+         return this;
+      }
+
+      final int oldValue = this.wins;
+      this.wins = value;
+      this.firePropertyChange(PROPERTY_WINS, oldValue, value);
+      return this;
+   }
+
+   public int getLosses()
+   {
+      return this.losses;
+   }
+
+   public Player setLosses(int value)
+   {
+      if (value == this.losses)
+      {
+         return this;
+      }
+
+      final int oldValue = this.losses;
+      this.losses = value;
+      this.firePropertyChange(PROPERTY_LOSSES, oldValue, value);
       return this;
    }
 

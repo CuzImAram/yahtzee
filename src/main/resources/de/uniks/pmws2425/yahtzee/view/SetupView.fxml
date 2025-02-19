@@ -35,8 +35,9 @@
       <TableView fx:id="tableView" stylesheets="@css/TableView.css">
          <columns>
             <TableColumn prefWidth="75.0" text="Player" />
-            <TableColumn prefWidth="75.0" sortType="DESCENDING" text="Score" />
+            <TableColumn prefWidth="75.0" sortType="DESCENDING" text="Highscore" />
             <TableColumn prefWidth="75.0" sortType="DESCENDING" text="Wins" />
+            <TableColumn prefWidth="75.0" text="Losses" />
          </columns>
          <placeholder>
             <Label text="No players saved" />
