@@ -128,6 +128,26 @@ public class IngameController implements Controller {
         heldDice = new boolean[diceImages.size()];
         bonusThrLabel.setText("if total ≥ " + BONUS_THRESHOLD);
         bonusPtsLabel.setText("Bonus: " + BONUS_POINTS);
+        markCurrentPlayer();
+    }
+
+    public void markCurrentPlayer() {
+        for (Node node : playerInputFields.getChildren()) {
+            if (node instanceof VBox vbox) {
+                if (vbox.getId().equals(currentPlayer.getName())) {
+                    vbox.getChildren().getFirst().getStyleClass().add("current-player");
+                } else {
+                    vbox.getChildren().getFirst().getStyleClass().remove("current-player");
+                }
+            }
+        }
+    }
+
+    private void deMarkLastPlayer() {
+        Node node = playerInputFields.getChildren().getLast();
+        if (node instanceof VBox vbox) {
+            vbox.getChildren().getFirst().getStyleClass().remove("current-player");
+        }
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -273,11 +293,8 @@ public class IngameController implements Controller {
     }
 
     public void onGameEnd() {
+        deMarkLastPlayer();
         app.show(new ResultController(app, gameService, subControllers));
         destroy();
     }
-
-    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    ///                                                                                                              ///
-    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 }

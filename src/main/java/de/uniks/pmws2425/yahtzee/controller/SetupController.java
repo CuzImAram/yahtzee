@@ -190,15 +190,6 @@ public class SetupController implements Controller {
     /// help                                                                                                         ///
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    //CSS
-    private void selectNumberButton(Button selected) {
-        twoButton.getStyleClass().remove("selected");
-        threeButton.getStyleClass().remove("selected");
-        fourButton.getStyleClass().remove("selected");
-
-        selected.getStyleClass().add("selected");
-    }
-
     private boolean validatePlayerNames() {
         Set<String> playerNames = new HashSet<>();
         Set<String> duplicateNames = new HashSet<>();
@@ -235,17 +226,28 @@ public class SetupController implements Controller {
         return isValid;
     }
 
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ///  CSS                                                                                                         ///
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    private void selectNumberButton(Button selected) {
+        twoButton.getStyleClass().remove("selected");
+        threeButton.getStyleClass().remove("selected");
+        fourButton.getStyleClass().remove("selected");
+
+        selected.getStyleClass().add("selected");
+    }
+
     private void resetTextFieldStyles() {
-        player1Field.setStyle("-fx-border-color: #DDDDDD;");
-        player2Field.setStyle("-fx-border-color: #DDDDDD;");
-        player3Field.setStyle("-fx-border-color: #DDDDDD;");
-        player4Field.setStyle("-fx-border-color: #DDDDDD;");
+        player1Field.getStyleClass().remove("invalid-field");
+        player2Field.getStyleClass().remove("invalid-field");
+        player3Field.getStyleClass().remove("invalid-field");
+        player4Field.getStyleClass().remove("invalid-field");
     }
 
     private void markInvalid(TextField field) {
-        field.setStyle("-fx-border-color: red;");
+        field.getStyleClass().add("invalid-field");
     }
-
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ///                                                                                                              ///

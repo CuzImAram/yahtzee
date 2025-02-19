@@ -4,7 +4,6 @@ import de.uniks.pmws2425.yahtzee.App;
 import de.uniks.pmws2425.yahtzee.Main;
 import de.uniks.pmws2425.yahtzee.controller.Controller;
 import de.uniks.pmws2425.yahtzee.controller.IngameController;
-import de.uniks.pmws2425.yahtzee.controller.ResultController;
 import de.uniks.pmws2425.yahtzee.model.Game;
 import de.uniks.pmws2425.yahtzee.model.Player;
 import de.uniks.pmws2425.yahtzee.service.GameService;
@@ -175,6 +174,7 @@ public class ScorecardPlayerSubController implements Controller {
         }
 
         gameService.nextPlayer();
+        ingameController.markCurrentPlayer();
     }
 
     @FXML

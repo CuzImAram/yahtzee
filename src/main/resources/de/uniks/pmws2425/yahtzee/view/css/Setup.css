@@ -74,3 +74,9 @@
     -fx-scale-x: 1.02;
     -fx-scale-y: 1.02;
 }
+
+.invalid-field {
+    -fx-background-color: #FFEBEE;
+    -fx-text-fill: #D32F2F;
+    -fx-border-color: red;
+}

@@ -121,5 +121,7 @@
     -fx-border-style: solid;
 }
 
-
-
+.current-player {
+    -fx-background-color: lightblue;
+    -fx-effect: dropshadow(gaussian, rgba(29, 13, 202, 0.1), 10, 0, 0, 3);
+}
