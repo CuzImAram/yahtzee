@@ -64,11 +64,6 @@ public class ResultController implements Controller {
     public void destroy() {
         subControllers.forEach(Controller::destroy);
         subControllers.clear();
-
-        app = null;
-        gameService = null;
-        persistenceService = null;
-        parent = null;
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -87,19 +82,31 @@ public class ResultController implements Controller {
     }
 
     private void updateAndSaveWinner() {
-        Player winner = gameService.findWinner();
+        List<Player> winners = gameService.findWinner();
+
         for (Controller cntr : subControllers) {
-            if (cntr instanceof ScorecardPlayerSubController && winner != null) {
+            if (cntr instanceof ScorecardPlayerSubController) {
                 ScorecardPlayerSubController spsc = (ScorecardPlayerSubController) cntr;
-                if (spsc.playerNameLabel.getText().equals(winner.getName())) {
+                boolean isWinner = false;
+
+                for (Player winner : winners) {
+                    if (spsc.playerNameLabel.getText().equals(winner.getName())) {
+                        isWinner = true;
+                        break;
+                    }
+                }
+
+                if (isWinner) {
                     spsc.grandTotal.setStyle("-fx-background-color: #B6E388;");
                 } else {
                     spsc.grandTotal.setStyle("-fx-background-color: #FF7F7F;");
                 }
             }
         }
-        persistenceService.savePlayers(gameService.getGame().getPlayers(), winner);
+
+        persistenceService.savePlayers(gameService.getGame().getPlayers());
     }
+
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// Buttons                                                                                                      ///
@@ -107,6 +114,7 @@ public class ResultController implements Controller {
 
     private void backToStartButton() {
         backToStartButton.setOnAction(e -> app.show(new SetupController(app, gameService)));
+        destroy();
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

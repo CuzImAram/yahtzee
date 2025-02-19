@@ -106,12 +106,6 @@ public class IngameController implements Controller {
 
         subControllers.forEach(Controller::destroy);
         subControllers.clear();
-
-        app = null;
-        gameService = null;
-        game = null;
-        currentPlayer = null;
-        parent = null;
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -159,7 +153,6 @@ public class IngameController implements Controller {
         }
         disableAllButtons();
     }
-
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// Buttons                                                                                                      ///
@@ -211,7 +204,7 @@ public class IngameController implements Controller {
     }
 
     @FXML
-    public void clickDice(MouseEvent mouseEvent) {
+    public void clickDie(MouseEvent mouseEvent) {
         int rollCounter = currentPlayer.getRollCounter();
         if (rollCounter == MAX_ROLLS || rollCounter == 0) {
             return;
@@ -233,7 +226,7 @@ public class IngameController implements Controller {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     private void setDiceImage(ImageView imageView, int value, boolean held, int rollCounter) {
-        if (rollCounter == MAX_ROLLS - 1) {
+        if (rollCounter == MAX_ROLLS) {
             held = true;
         }
         String die ="die_" + (held ? "held_"  : "") + value;
@@ -281,6 +274,7 @@ public class IngameController implements Controller {
 
     public void onGameEnd() {
         app.show(new ResultController(app, gameService, subControllers));
+        destroy();
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

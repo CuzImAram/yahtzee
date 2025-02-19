@@ -119,34 +119,24 @@ public class SetupController implements Controller {
     }
 
     private void updateTableView() {
-        List<Map<String, Object>> summaries = persistenceService.loadPlayerSummaries();
-        ObservableList<Map<String, Object>> data = FXCollections.observableArrayList(summaries);
+        List<Player> players = persistenceService.loadPlayers();
+        ObservableList<Player> data = FXCollections.observableArrayList(players);
         tableView.setItems(data);
 
-        TableColumn<Map<String, Object>, String> playerColumn = (TableColumn<Map<String, Object>, String>) tableView.getColumns().get(0);
-        TableColumn<Map<String, Object>, Integer> scoreColumn = (TableColumn<Map<String, Object>, Integer>) tableView.getColumns().get(1);
-        TableColumn<Map<String, Object>, Integer> winsColumn = (TableColumn<Map<String, Object>, Integer>) tableView.getColumns().get(2);
+        TableColumn<Player, String> playerColumn = (TableColumn<Player, String>) tableView.getColumns().get(0);
+        TableColumn<Player, Integer> highscoreColumn = (TableColumn<Player, Integer>) tableView.getColumns().get(1);
+        TableColumn<Player, Integer> winsColumn = (TableColumn<Player, Integer>) tableView.getColumns().get(2);
+        TableColumn<Player, Integer> lossesColumn = (TableColumn<Player, Integer>) tableView.getColumns().get(3);
 
-        playerColumn.setCellValueFactory(cellData -> {
-            Object val = cellData.getValue().get("player");
-            return new SimpleStringProperty(val != null ? val.toString() : "");
-        });
+        playerColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getName()));
+        highscoreColumn.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().getScore()).asObject());
+        winsColumn.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().getWins()).asObject());
+        lossesColumn.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().getLosses()).asObject());
 
-        scoreColumn.setCellValueFactory(cellData -> {
-            Object val = cellData.getValue().get("score");
-            int score = val instanceof Integer ? (Integer) val : 0;
-            return new SimpleIntegerProperty(score).asObject();
-        });
-
-        winsColumn.setCellValueFactory(cellData -> {
-            Object val = cellData.getValue().get("wins");
-            int wins = val instanceof Integer ? (Integer) val : 0;
-            return new SimpleIntegerProperty(wins).asObject();
-        });
-
-        tableView.getSortOrder().addAll(winsColumn, scoreColumn, playerColumn);
+        tableView.getSortOrder().addAll(winsColumn, highscoreColumn, lossesColumn, playerColumn);
         tableView.sort();
     }
+
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// Buttons                                                                                                      ///

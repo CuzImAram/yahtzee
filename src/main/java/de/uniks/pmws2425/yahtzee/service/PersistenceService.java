@@ -31,56 +31,18 @@ public class PersistenceService {
         }
     }
 
-    public void savePlayer(Player player, boolean isWinner) {
+    public void savePlayer(Player player) {
         try {
             String playerFileName = player.getName() + ".json";
-            File playerFile = new File(DATA_FOLDER, playerFileName);
-
-            int currentWins = 0;
-            Map<String, Object> playerData = new HashMap<>();
-
-            int newScore = player.getScore();
-
-            if (playerFile.exists()) {
-                JsonNode jsonNode = objectMapper.readTree(playerFile);
-                System.out.println(jsonNode);
-                JsonNode dataNode = jsonNode;
-                if (jsonNode.isArray() && jsonNode.size() >= 2) {
-                    dataNode = jsonNode.get(1);
-                }
-                if (dataNode.has("wins")) {
-                    currentWins = dataNode.get("wins").asInt();
-                }
-                int oldScore = 0;
-                if (dataNode.has("score")) {
-                    oldScore = dataNode.get("score").asInt();
-                }
-                playerData.put("name", player.getName());
-                playerData.put("score", oldScore + newScore);
-            } else {
-                playerData.put("name", player.getName());
-                playerData.put("score", newScore);
-            }
-
-            if (isWinner) {
-                currentWins++;
-            }
-            playerData.put("wins", currentWins);
-            objectMapper.writeValue(playerFile, playerData);
-
+            objectMapper.writeValue(new File(DATA_FOLDER, playerFileName), player);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-
-    public void savePlayers(List<Player> players, Player winner) {
+    public void savePlayers(List<Player> players) {
         for (Player player : players) {
-            boolean isWinner = false;
-            if (winner != null) {
-                isWinner = player.getName().equals(winner.getName());
-            }
-            savePlayer(player, isWinner);
+            savePlayer(player);
         }
     }
 
@@ -134,33 +96,20 @@ public class PersistenceService {
         }
     }
 
-    public List<Map<String, Object>> loadPlayerSummaries() {
-        List<Map<String, Object>> summaries = new ArrayList<>();
+    public List<Player> loadPlayers() {
+        List<Player> players = new ArrayList<>();
         File folder = new File(DATA_FOLDER);
         File[] files = folder.listFiles();
         if (files != null) {
             for (File file : files) {
                 try {
-                    JsonNode jsonNode = objectMapper.readTree(file);
-                    JsonNode dataNode = jsonNode;
-                    if (jsonNode.isArray() && jsonNode.size() >= 2) {
-                        dataNode = jsonNode.get(1);
-                    }
-                    String name = dataNode.has("name") ? dataNode.get("name").asText() : "Unbekannt";
-                    int score = dataNode.has("score") ? dataNode.get("score").asInt() : 0;
-                    int wins = dataNode.has("wins") ? dataNode.get("wins").asInt() : 0;
-
-                    Map<String, Object> summary = new HashMap<>();
-                    summary.put("player", name);
-                    summary.put("score", score);
-                    summary.put("wins", wins);
-                    summaries.add(summary);
+                    Player player = objectMapper.readValue(file, Player.class);
+                    players.add(player);
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
             }
         }
-        return summaries;
+        return players;
     }
-
 }

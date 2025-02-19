@@ -349,28 +349,37 @@ public class GameService {
                 lowerSection.getChance() != null;
     }
 
-    public Player findWinner() {
+    public List<Player> findWinner() {
         if (game.getPlayers().isEmpty()) {
-            return null;
+            return new ArrayList<>();
         }
-
-        Player winner = game.getPlayers().getFirst();
+        
+        Player firstPlayer = game.getPlayers().getFirst();
+        int maxScore = firstPlayer.getScore();
         for (Player player : game.getPlayers()) {
-            if (player.getScore() > winner.getScore()) {
-                winner = player;
+            if (player.getScore() > maxScore) {
+                maxScore = player.getScore();
+            }
+        }
+        
+        List<Player> winners = new ArrayList<>();
+        for (Player player : game.getPlayers()) {
+            if (player.getScore() == maxScore) {
+                winners.add(player);
+            }
+        }
+        
+        for (Player player : game.getPlayers()) {
+            if (player.getScore() == maxScore) {
+                player.setWins(player.getWins() + 1);
+            } else {
+                player.setLosses(player.getLosses() + 1);
             }
         }
 
-        int highestScore = winner.getScore();
-        int count = 0;
-        for (Player player : game.getPlayers()) {
-            if (player.getScore() == highestScore) {
-                count++;
-            }
-        }
-
-        return count > 1 ? null : winner;
+        return winners;
     }
+
 
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
