@@ -12,6 +12,10 @@ public class RessourceService {
         return loadImage(DICE_FOLDER + die + ".png");
     }
 
+    public static Image loadDieStart(String die) {
+        return loadImage(DICE_FOLDER + die + "_start.png");
+    }
+
     private static Image loadImage(String resourcePath) {
         InputStream resourceStream = RessourceService.class.getResourceAsStream(resourcePath);
         if (resourceStream == null) {

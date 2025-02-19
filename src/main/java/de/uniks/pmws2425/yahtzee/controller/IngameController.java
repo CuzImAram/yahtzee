@@ -177,7 +177,7 @@ public class IngameController implements Controller {
         for (int i = 0; i < game.getDice().size(); i++) {
             Dice dice = game.getDice().get(i);
             dice.setHeld(false);
-            setDiceImage(diceImages.get(i), i + 1, dice.isHeld(), 0);
+            setDiceImage(diceImages.get(i), i + 1, dice.isHeld(), -1);
         }
         disableAllButtons();
     }
@@ -254,9 +254,15 @@ public class IngameController implements Controller {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     private void setDiceImage(ImageView imageView, int value, boolean held, int rollCounter) {
+        if (rollCounter == -1) { // initial == -1
+            imageView.setImage(RessourceService.loadDieStart("die_" + value));
+            return;
+        }
+
         if (rollCounter == MAX_ROLLS) {
             held = true;
         }
+
         String die ="die_" + (held ? "held_"  : "") + value;
         imageView.setImage(RessourceService.loadDie(die));
     }
