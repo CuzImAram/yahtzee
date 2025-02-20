@@ -12,7 +12,6 @@ public class GameService {
 
     private static long seed;
     private static Random random;
-    private boolean isYahtzee;
 
     public void init(List<Player> players) {
         game = new Game().setName("Yahtzee")
@@ -57,13 +56,12 @@ public class GameService {
             isYahtzeeConditionField = yahtzeeInt == YAHTZEE_POINTS;
         }
 
-        isYahtzee = isYahtzeeConditionDice && isYahtzeeConditionField;
+        boolean isYahtzee = isYahtzeeConditionDice && isYahtzeeConditionField;
 
         if (isYahtzee) {
             game.getCurrentPlayer()
                     .setYahtzee_bonus(game.getCurrentPlayer().getYahtzee_bonus() + 1)
                     .setScore(game.getCurrentPlayer().getScore() + YAHTZEE_BONUS_POINTS);
-
         }
 
         int bonus = 0;
@@ -141,22 +139,19 @@ public class GameService {
     private int calcLowerSection(int index, List<Dice> dice) {
         String name = getNameByValue(index);
 
-        boolean isYahtzeeUpperSection = isYahtzeeUpperSection(dice);
+        boolean isYahtzeeUpperSection = checkUpperSectionFieldFilled(dice);
         boolean isYahtzeeConditionDice = checkYahtzeeConditionDice(dice);
         Integer yahtzeeInt = game.getCurrentPlayer().getLowerSection().getYahtzee();
-        boolean isYahtzeeConditionField = false;
-        if (Objects.nonNull(yahtzeeInt)) {
-            isYahtzeeConditionField = yahtzeeInt == YAHTZEE_POINTS;
-        }
+        boolean isYahtzeeConditionField = Objects.nonNull(yahtzeeInt);
 
-        isYahtzee = isYahtzeeConditionDice && isYahtzeeConditionField && isYahtzeeUpperSection;
+        boolean isYahtzeeUpper = isYahtzeeConditionDice && isYahtzeeUpperSection && isYahtzeeConditionField;
 
         return switch (name) {
             case "threeKind" -> calcThreeOfAKind(dice);
             case "fourKind" -> calcFourOfAKind(dice);
-            case "fullHouse" -> calcFullHouse(dice, isYahtzee);
-            case "smallStraight" -> calcSmallStraight(dice, isYahtzee);
-            case "largeStraight" -> calcLargeStraight(dice, isYahtzee);
+            case "fullHouse" -> calcFullHouse(dice, isYahtzeeUpper);
+            case "smallStraight" -> calcSmallStraight(dice, isYahtzeeUpper);
+            case "largeStraight" -> calcLargeStraight(dice, isYahtzeeUpper);
             case "yahtzee" -> calcYahtzee(dice);
             case "chance" -> calcChance(dice);
             default -> 0;
@@ -194,7 +189,7 @@ public class GameService {
         return true;
     }
 
-    private boolean isYahtzeeUpperSection(List<Dice> dice) {
+    private boolean checkUpperSectionFieldFilled(List<Dice> dice) {
         int value = dice.getFirst().getValue();
         UpperSection upperSection = game.getCurrentPlayer().getUpperSection();
 
@@ -390,11 +385,16 @@ public class GameService {
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    /// Getter                                                                                                       ///
+    /// Getter // Setter                                                                                             ///
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     public Game getGame() {
         return game;
+    }
+
+    public void setSeed(long seed) {
+        GameService.seed = seed;
+        random = new Random(seed);
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
