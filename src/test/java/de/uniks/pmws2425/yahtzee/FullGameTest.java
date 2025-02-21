@@ -303,7 +303,11 @@ public class FullGameTest extends ApplicationTest {
         // Simulate clicking on the score button to submit the score
         clickOn(scoreButton);
         // Verify that the score button now displays the final calculated score
-        assertEquals(String.valueOf(expectedScore), scoreButton.getText(), "Score button must display the final calculated score");
+        int finalScore = Integer.parseInt(scoreButton.getText());
+        assertEquals(expectedScore, finalScore, "Score button must display the final calculated score");
+        VBox parentVBox = (VBox) scoreButton.getParent();
+        int index = parentVBox.getChildren().indexOf(scoreButton);
+        assertEquals(finalScore, app.getGameService().calcScore(index), "Player's score must be updated");
         // Ensure that the score button is disabled after clicking
         assertTrue(scoreButton.isDisabled(), "Score button must be disabled after clicking");
 
