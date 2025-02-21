@@ -46,4 +46,8 @@ public class App extends Application {
         this.controller = controller;
         stage.setTitle(controller.getTitle());
     }
+
+    public GameService getGameService() {
+        return gameService;
+    }
 }

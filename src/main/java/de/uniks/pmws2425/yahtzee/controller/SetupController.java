@@ -110,6 +110,7 @@ public class SetupController implements Controller {
         selectNumberButton(twoButton);
 
     }
+
     private void updateSetupView() {
         player2Field.setVisible(numPlayers >= 2);
         player3Field.setVisible(numPlayers >= 3);
@@ -142,10 +143,9 @@ public class SetupController implements Controller {
         lossesColumn.setCellValueFactory(cellData
                 -> new SimpleIntegerProperty(cellData.getValue().getLosses()).asObject());
 
-        tableView.getSortOrder().addAll(winsColumn, highscoreColumn, lossesColumn, playerColumn);
+        tableView.getSortOrder().addAll(winsColumn, lossesColumn, highscoreColumn, playerColumn);
         tableView.sort();
     }
-
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// Buttons                                                                                                      ///
@@ -181,19 +181,35 @@ public class SetupController implements Controller {
 
     private void startGame() {
         if (validatePlayerNames()) {
+            List<Player> loadedPlayers = persistenceService.loadPlayers();
             List<Player> players = new ArrayList<>();
-            players.add(new Player().setName(player1Field.getText().trim()));
-            players.add(new Player().setName(player2Field.getText().trim()));
+
+            players.add(getPlayerFromName(player1Field.getText().trim(), loadedPlayers));
+            players.add(getPlayerFromName(player2Field.getText().trim(), loadedPlayers));
             if (numPlayers >= 3) {
-                players.add(new Player().setName(player3Field.getText().trim()));
+                players.add(getPlayerFromName(player3Field.getText().trim(), loadedPlayers));
             }
             if (numPlayers >= 4) {
-                players.add(new Player().setName(player4Field.getText().trim()));
+                players.add(getPlayerFromName(player4Field.getText().trim(), loadedPlayers));
             }
+
             gameService.init(players);
             app.show(new IngameController(app, gameService));
         }
     }
+
+    private Player getPlayerFromName(String name, List<Player> loadedPlayers) {
+        for (Player loadedPlayer : loadedPlayers) {
+            if (loadedPlayer.getName().equals(name)) {
+                return new Player()
+                        .setName(name)
+                        .setWins(loadedPlayer.getWins())
+                        .setLosses(loadedPlayer.getLosses());
+            }
+        }
+        return new Player().setName(name);
+    }
+
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// help                                                                                                         ///

@@ -58,7 +58,7 @@ public class ResultController implements Controller {
 
     @Override
     public Parent render() throws IOException {
-       createPlayerFields();
+        createPlayerFields();
         updateAndSaveWinner();
 
         backToStartButton();
@@ -111,7 +111,6 @@ public class ResultController implements Controller {
 
         persistenceService.savePlayers(gameService.getGame().getPlayers());
     }
-
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// Buttons                                                                                                      ///

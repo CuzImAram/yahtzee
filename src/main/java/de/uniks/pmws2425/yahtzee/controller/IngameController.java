@@ -7,13 +7,13 @@ import de.uniks.pmws2425.yahtzee.model.Dice;
 import de.uniks.pmws2425.yahtzee.model.Game;
 import de.uniks.pmws2425.yahtzee.model.Player;
 import de.uniks.pmws2425.yahtzee.service.GameService;
-import de.uniks.pmws2425.yahtzee.service.RessourceService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.util.*;
 
 import static de.uniks.pmws2425.yahtzee.Constants.*;
+import static de.uniks.pmws2425.yahtzee.service.RessourceService.*;
 
 public class IngameController implements Controller {
     // FXML
@@ -255,7 +256,7 @@ public class IngameController implements Controller {
 
     private void setDiceImage(ImageView imageView, int value, boolean held, int rollCounter) {
         if (rollCounter == -1) { // initial == -1
-            imageView.setImage(RessourceService.loadDieStart("die_" + value));
+            imageView.setImage(loadDie("die_" + value, "start"));
             return;
         }
 
@@ -263,8 +264,8 @@ public class IngameController implements Controller {
             held = true;
         }
 
-        String die ="die_" + (held ? "held_"  : "") + value;
-        imageView.setImage(RessourceService.loadDie(die));
+        Image die = held ? loadDie("die_" + value, "held")  : loadDie("die_" + value);
+        imageView.setImage(die);
     }
 
     private void helpCounterText(Player currentPlayer, boolean allHeld) {

@@ -16,6 +16,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
 
+//THIS TEST IS JUST FOR ME FOR TESTING EVERYTHING IN GAMESEVICE
 public class FullGameServiceTest extends ApplicationTest {
 
     private GameService gameService;
@@ -36,10 +37,10 @@ public class FullGameServiceTest extends ApplicationTest {
     @Test
     public void testInitialization() {
         Game game = gameService.getGame();
-        assertNotNull(game);
-        assertEquals("Yahtzee", game.getName());
-        assertEquals(5, game.getDice().size());
-        assertEquals(PLAYER_1, game.getCurrentPlayer().getName());
+        assertNotNull(game, "Game should be initialized");
+        assertEquals("Yahtzee", game.getName(), "Game name must be 'Yahtzee'");
+        assertEquals(5, game.getDice().size(), "Game should have 5 dice");
+        assertEquals(PLAYER_1, game.getCurrentPlayer().getName(), "Current player must be PLAYER_1");
     }
 
     @Test
@@ -48,14 +49,16 @@ public class FullGameServiceTest extends ApplicationTest {
         List<Dice> dice = gameService.getGame().getDice();
         // Hold one die so that it isn't re-rolled
         dice.getFirst().setHeld(true);
+        int heldValueBefore = dice.getFirst().getValue();
         int initialRollCounter = currentPlayer.getRollCounter();
         gameService.roll(currentPlayer);
-        assertEquals(initialRollCounter + 1, currentPlayer.getRollCounter());
+        assertEquals(initialRollCounter + 1, currentPlayer.getRollCounter(), "Roll counter should increment by 1 after rolling");
         // The held die should keep its value; others should be in [1,6]
-        int heldValue = dice.getFirst().getValue();
+        int heldValueAfter = dice.getFirst().getValue();
+        assertEquals(heldValueBefore, heldValueAfter, "Held die must retain its value after roll");
         for (int i = 1; i < dice.size(); i++) {
             int value = dice.get(i).getValue();
-            assertTrue(value >= 1 && value <= 6);
+            assertTrue(value >= 1 && value <= 6, "Die value must be between 1 and 6");
         }
     }
 
@@ -78,10 +81,10 @@ public class FullGameServiceTest extends ApplicationTest {
         currentPlayer.getUpperSection().setSixes(18);
 
         int score = gameService.enterScore(3, currentPlayer);
-        assertEquals(9, score);
+        assertEquals(9, score, "Score for upper section threes should be 9");
 
         gameService.enterScore(1, currentPlayer);
-            assertEquals(BONUS_POINTS, currentPlayer.getUpperSection().getBonus());
+        assertEquals(BONUS_POINTS, currentPlayer.getUpperSection().getBonus(), "Upper section bonus should be applied correctly");
     }
 
     @Test
@@ -96,7 +99,7 @@ public class FullGameServiceTest extends ApplicationTest {
         dice.get(4).setValue(5);
         int score = gameService.enterScore(THREEKIND.getValue(), currentPlayer);
         // Expected score is the sum of all dice: 2+2+2+4+5 = 15
-        assertEquals(15, score);
+        assertEquals(15, score, "Score for three of a kind should be sum of dice values (15)");
     }
 
     @Test
@@ -111,7 +114,7 @@ public class FullGameServiceTest extends ApplicationTest {
         dice.get(4).setValue(5);
         int score = gameService.enterScore(FOURKIND.getValue(), currentPlayer);
         // Expected score is the sum of all dice: 3+3+3+3+5 = 17
-        assertEquals(17, score);
+        assertEquals(17, score, "Score for four of a kind should be sum of dice values (17)");
     }
 
     @Test
@@ -125,7 +128,7 @@ public class FullGameServiceTest extends ApplicationTest {
         dice.get(3).setValue(3);
         dice.get(4).setValue(3);
         int score = gameService.enterScore(FULLHOUSE.getValue(), currentPlayer);
-        assertEquals(FULL_HOUSE_POINTS, score);
+        assertEquals(FULL_HOUSE_POINTS, score, "Score for full house should be FULL_HOUSE_POINTS");
     }
 
     @Test
@@ -139,7 +142,7 @@ public class FullGameServiceTest extends ApplicationTest {
         dice.get(3).setValue(4);
         dice.get(4).setValue(6);
         int score = gameService.enterScore(SMALLSTRAIGHT.getValue(), currentPlayer);
-        assertEquals(SMALL_STRAIGHT_POINTS, score);
+        assertEquals(SMALL_STRAIGHT_POINTS, score, "Score for small straight should be SMALL_STRAIGHT_POINTS");
     }
 
     @Test
@@ -153,7 +156,7 @@ public class FullGameServiceTest extends ApplicationTest {
         dice.get(3).setValue(5);
         dice.get(4).setValue(6);
         int score = gameService.enterScore(LARGESTRAIGHT.getValue(), currentPlayer);
-        assertEquals(LARGE_STRAIGHT_POINTS, score);
+        assertEquals(LARGE_STRAIGHT_POINTS, score, "Score for large straight should be LARGE_STRAIGHT_POINTS");
     }
 
     @Test
@@ -165,7 +168,7 @@ public class FullGameServiceTest extends ApplicationTest {
             die.setValue(4);
         }
         int score = gameService.enterScore(YAHTZEE.getValue(), currentPlayer);
-        assertEquals(YAHTZEE_POINTS, score);
+        assertEquals(YAHTZEE_POINTS, score, "Score for yahtzee should be YAHTZEE_POINTS");
     }
 
     @Test
@@ -180,7 +183,7 @@ public class FullGameServiceTest extends ApplicationTest {
         dice.get(4).setValue(6);
         int score = gameService.enterScore(CHANCE.getValue(), currentPlayer);
         // Expected sum is 1+3+4+5+6 = 19
-        assertEquals(19, score);
+        assertEquals(19, score, "Score for chance should be sum of dice values (19)");
     }
 
     @Test
@@ -189,7 +192,7 @@ public class FullGameServiceTest extends ApplicationTest {
         Player current = game.getCurrentPlayer();
         gameService.nextPlayer();
         Player next = game.getCurrentPlayer();
-        assertNotEquals(current.getName(), next.getName());
+        assertNotEquals(current.getName(), next.getName(), "Next player should have a different name than current player");
     }
 
     @Test
@@ -199,10 +202,10 @@ public class FullGameServiceTest extends ApplicationTest {
         player1.setScore(100);
         player2.setScore(80);
         List<Player> winners = gameService.findWinner();
-        assertEquals(1, winners.size());
-        assertEquals(PLAYER_1, winners.getFirst().getName());
-        assertEquals(1, player1.getWins());
-        assertEquals(1, player2.getLosses());
+        assertEquals(1, winners.size(), "There should be exactly one winner");
+        assertEquals(PLAYER_1, winners.getFirst().getName(), "Winner should be PLAYER_1");
+        assertEquals(1, player1.getWins(), "Player1 wins count should be incremented");
+        assertEquals(1, player2.getLosses(), "Player2 losses count should be incremented");
     }
 
     @Test
@@ -212,7 +215,7 @@ public class FullGameServiceTest extends ApplicationTest {
         currentPlayer.getLowerSection().setYahtzee(YAHTZEE_POINTS);
         setAllDiceToSix();
         gameService.enterScore(6, currentPlayer);
-        assertTrue(currentPlayer.getYahtzee_bonus() > 0);
+        assertTrue(currentPlayer.getYahtzee_bonus() > 0, "Yahtzee bonus should be greater than 0 after additional yahtzee");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -233,7 +236,7 @@ public class FullGameServiceTest extends ApplicationTest {
         currentPlayer.getLowerSection().setYahtzee(0);
 
         int score = gameService.enterScore(FULLHOUSE.getValue(), currentPlayer);
-        assertEquals(0, score);
+        assertEquals(0, score, "Score should be 0 when upper section is not filled and yahtzee score is 0");
     }
 
     @Test
@@ -244,7 +247,7 @@ public class FullGameServiceTest extends ApplicationTest {
         currentPlayer.getLowerSection().setYahtzee(null);
 
         int score = gameService.enterScore(FULLHOUSE.getValue(), currentPlayer);
-        assertEquals(0, score);
+        assertEquals(0, score, "Score should be 0 when upper section is not filled and yahtzee score is null");
     }
 
     @Test
@@ -255,7 +258,7 @@ public class FullGameServiceTest extends ApplicationTest {
         currentPlayer.getLowerSection().setYahtzee(YAHTZEE_POINTS);
 
         int score = gameService.enterScore(FULLHOUSE.getValue(), currentPlayer);
-        assertEquals(0, score);
+        assertEquals(0, score, "Score should be 0 when upper section is not filled and yahtzee score is YAHTZEE_POINTS");
     }
 
     @Test
@@ -266,7 +269,7 @@ public class FullGameServiceTest extends ApplicationTest {
         currentPlayer.getLowerSection().setYahtzee(0);
 
         int score = gameService.enterScore(FULLHOUSE.getValue(), currentPlayer);
-        assertEquals(FULL_HOUSE_POINTS, score);
+        assertEquals(FULL_HOUSE_POINTS, score, "Score should be FULL_HOUSE_POINTS when upper section is filled and yahtzee score is 0");
     }
 
     @Test
@@ -277,7 +280,7 @@ public class FullGameServiceTest extends ApplicationTest {
         currentPlayer.getLowerSection().setYahtzee(null);
 
         int score = gameService.enterScore(FULLHOUSE.getValue(), currentPlayer);
-        assertEquals(0, score);
+        assertEquals(0, score, "Score should be 0 when upper section is filled and yahtzee score is null");
     }
 
     @Test
@@ -288,7 +291,7 @@ public class FullGameServiceTest extends ApplicationTest {
         currentPlayer.getLowerSection().setYahtzee(YAHTZEE_POINTS);
 
         int score = gameService.enterScore(FULLHOUSE.getValue(), currentPlayer);
-        assertEquals(FULL_HOUSE_POINTS, score);
+        assertEquals(FULL_HOUSE_POINTS, score, "Score should be FULL_HOUSE_POINTS when upper section is filled and yahtzee score is YAHTZEE_POINTS");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

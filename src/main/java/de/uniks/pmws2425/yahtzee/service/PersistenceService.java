@@ -10,7 +10,6 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class PersistenceService {
     private final ObjectMapper objectMapper = new ObjectMapper();
     public static final String DATA_FOLDER = "dataScoreboard";
@@ -31,7 +30,19 @@ public class PersistenceService {
     public void savePlayer(Player player) {
         try {
             String playerFileName = player.getName() + ".json";
-            objectMapper.writeValue(new File(DATA_FOLDER, playerFileName), player);
+            File playerFile = new File(DATA_FOLDER, playerFileName);
+
+            if (playerFile.exists()) {
+                Player savedPlayer = objectMapper.readValue(playerFile, Player.class);
+                if (player.getScore() > savedPlayer.getScore()) {
+                    savedPlayer.setScore(player.getScore());
+                }
+                savedPlayer.setWins(player.getWins());
+                savedPlayer.setLosses(player.getLosses());
+                objectMapper.writeValue(playerFile, savedPlayer);
+            } else {
+                objectMapper.writeValue(playerFile, player);
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }
