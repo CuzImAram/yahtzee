@@ -127,7 +127,7 @@ public class ScorecardPlayerSubController implements Controller {
         if (bonus != null) {
             bonusUp.setText(String.valueOf(bonus));
             totalUpSecInt += bonus;
-        } else if (upperIsFull()) {
+        } else if (gameService.isUpperSectionFull(game.getCurrentPlayer().getUpperSection())) {
             bonusUp.setText("0");
         }
         totalUpSec.setText(String.valueOf(totalUpSecInt));
@@ -204,13 +204,6 @@ public class ScorecardPlayerSubController implements Controller {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// help                                                                                                         ///
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-    private boolean upperIsFull() {
-        Player player = game.getCurrentPlayer();
-        return player.getUpperSection().getOnes() != null && player.getUpperSection().getTwos() != null &&
-                player.getUpperSection().getThrees() != null && player.getUpperSection().getFours() != null &&
-                player.getUpperSection().getFives() != null && player.getUpperSection().getSixes() != null;
-    }
 
     private void notifyGameEnded() {
         ingameController.onGameEnd();

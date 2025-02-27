@@ -334,7 +334,7 @@ public class GameService {
         return isUpperSectionFull(player.getUpperSection()) && isLowerSectionFull(player.getLowerSection());
     }
 
-    private boolean isUpperSectionFull(UpperSection upperSection) {
+    public boolean isUpperSectionFull(UpperSection upperSection) {
         return upperSection.getOnes() != null &&
                 upperSection.getTwos() != null &&
                 upperSection.getThrees() != null &&

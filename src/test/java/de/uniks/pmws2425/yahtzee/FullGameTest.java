@@ -93,7 +93,6 @@ public class FullGameTest extends ApplicationTest {
         // For each player's scorecard in the Result view:
         for (Node node : playerFields.getChildren()) {
             if (node instanceof VBox scorecard) {
-                // Retrieve labels by their fx:id
                 Label totalUpLabel = (Label) scorecard.lookup("#totalUp");
                 Label bonusUpLabel = (Label) scorecard.lookup("#bonusUp");
                 Label totalUpSecLabel = (Label) scorecard.lookup("#totalUpSec");
@@ -160,7 +159,7 @@ public class FullGameTest extends ApplicationTest {
         // Click on the second die (die2); it should now be held
         clickOn("#die2");
         Image die2BeforeRoll = lookup("#die2").queryAs(ImageView.class).getImage();
-        // (The check will occur after the next roll.)
+        // (The check will occur after the next roll)
 
         // Now roll
         clickOn("#rollButton");
@@ -242,18 +241,19 @@ public class FullGameTest extends ApplicationTest {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     private void verifyPersistenceStats() {
-        List<?> savedPlayers = persistenceService.loadPlayers();
+        List<Player> savedPlayers = persistenceService.loadPlayers();
         assertEquals(2, savedPlayers.size(), "There must be 2 players saved");
-        Object p1Obj = savedPlayers.stream()
-                .filter(p -> ((Player) p).getName().equals(PLAYER_1))
+
+        Player p1 = savedPlayers.stream()
+                .filter(p -> p.getName().equals(PLAYER_1))
                 .findFirst().orElse(null);
-        Object p2Obj = savedPlayers.stream()
-                .filter(p -> ((Player) p).getName().equals(PLAYER_2))
+
+        Player p2 = savedPlayers.stream()
+                .filter(p -> p.getName().equals(PLAYER_2))
                 .findFirst().orElse(null);
-        assertNotNull(p1Obj);
-        assertNotNull(p2Obj);
-        Player p1 = (Player) p1Obj;
-        Player p2 = (Player) p2Obj;
+
+        assertNotNull(p1);
+        assertNotNull(p2);
         if (p1.getScore() > p2.getScore()) {
             assertTrue(p1.getWins() >= 1, "Winner must have at least +1 win");
             assertTrue(p2.getLosses() >= 1, "Loser must have at least +1 loss");
